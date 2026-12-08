@@ -386,8 +386,15 @@
     const card = document.createElement('a');
     card.className = 'portfolio-project-card';
     card.href = project.link;
-    card.target = '_blank';
-    card.rel = 'noopener noreferrer';
+    if (/^https?:\/\//.test(project.link)) {
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+    } else {
+      // Remember the open category so the detail page's back button returns here
+      card.addEventListener('click', () => {
+        try { sessionStorage.setItem('portfolioCategory', currentPortfolioCategory || ''); } catch (e) {}
+      });
+    }
 
     const mediaMarkup = project.video
       ? `<video src="${project.video}" muted playsinline preload="metadata" aria-label="${project.title} 영상 미리보기"></video>`
@@ -415,7 +422,10 @@
     return col;
   }
 
+  let currentPortfolioCategory = null;
+
   function openPortfolioCategory(category) {
+    currentPortfolioCategory = category;
     if (!portfolioCategoryHome || !portfolioProjectView || !portfolioProjectGrid) return;
 
     const projects = portfolioProjects[category] || [];
@@ -478,6 +488,22 @@
   document.querySelectorAll('[data-portfolio-switch]').forEach(btn => {
     btn.addEventListener('click', () => openPortfolioCategory(btn.getAttribute('data-portfolio-switch')));
   });
+
+  // Coming back from a detail page: reopen the category that was being viewed
+  try {
+    const savedCategory = sessionStorage.getItem('portfolioCategory');
+    if (savedCategory && location.hash === '#portfolio' && portfolioProjects[savedCategory]) {
+      window.addEventListener('load', () => {
+        openPortfolioCategory(savedCategory);
+        setTimeout(() => {
+          const section = document.querySelector('#portfolio');
+          const headerHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fixed-header-height')) || 78;
+          if (section) window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - headerHeight, behavior: 'auto' });
+        }, 400);
+      });
+    }
+    sessionStorage.removeItem('portfolioCategory');
+  } catch (e) {}
 
   if (portfolioProjectBack) {
     portfolioProjectBack.addEventListener('click', closePortfolioCategory);
