@@ -286,3 +286,50 @@ body.index-page {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
+
+/* ----- Portfolio: switch category without going back ----- */
+#portfolio .portfolio-category-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -14px 0 30px;
+}
+
+#portfolio .portfolio-category-switch button {
+  padding: 9px 18px;
+  border: 1px solid rgba(118, 87, 189, .35);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text-nav);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+#portfolio .portfolio-category-switch button:hover,
+#portfolio .portfolio-category-switch button:focus-visible {
+  border-color: var(--portfolio-purple);
+  color: var(--portfolio-purple);
+}
+
+#portfolio .portfolio-category-switch button.is-active {
+  background: var(--portfolio-purple);
+  border-color: var(--portfolio-purple);
+  color: #fff;
+}
+
+@media (max-width: 575.98px) {
+  #portfolio .portfolio-category-switch {
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+
+  #portfolio .portfolio-category-switch button {
+    flex: 1 1 0;
+    padding: 9px 6px;
+    font-size: 11px;
+    letter-spacing: .06em;
+  }
+}

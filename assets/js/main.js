@@ -438,6 +438,12 @@
       portfolioProjectGrid.appendChild(empty);
     }
 
+    document.querySelectorAll('[data-portfolio-switch]').forEach(btn => {
+      const on = btn.getAttribute('data-portfolio-switch') === category;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
     portfolioCategoryHome.hidden = true;
     portfolioProjectView.hidden = false;
 
@@ -467,6 +473,10 @@
     button.addEventListener('click', () => {
       openPortfolioCategory(button.getAttribute('data-portfolio-category'));
     });
+  });
+
+  document.querySelectorAll('[data-portfolio-switch]').forEach(btn => {
+    btn.addEventListener('click', () => openPortfolioCategory(btn.getAttribute('data-portfolio-switch')));
   });
 
   if (portfolioProjectBack) {
