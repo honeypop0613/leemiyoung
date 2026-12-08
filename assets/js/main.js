@@ -31,6 +31,9 @@
     document.querySelector('body').classList.toggle('mobile-nav-active');
     mobileNavToggleBtn.classList.toggle('bi-list');
     mobileNavToggleBtn.classList.toggle('bi-x');
+    const open = document.body.classList.contains('mobile-nav-active');
+    mobileNavToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mobileNavToggleBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
   }
   mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
 
