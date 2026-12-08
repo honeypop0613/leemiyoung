@@ -211,63 +211,63 @@
         meta: 'TEAM PROJECT · REBRANDING',
         title: 'PROJECT TEAM',
         description: '아덴블랑제리 센텀 리브랜딩 팀프로젝트',
-        image: 'assets/img/portfolio/team/cardnews/팀프로젝트대문.png',
+        image: 'assets/img/portfolio/team/cardnews/팀프로젝트대문.webp',
         link: 'portfolio-details-t2.html'
       },
       {
         meta: 'GRAPHIC · CHARACTER',
         title: 'MAGIC SHOP',
         description: '매직샵 캐릭터 디자인',
-        image: 'assets/img/portfolio/매직샵메.png',
+        image: 'assets/img/portfolio/매직샵메.webp',
         link: 'portfolio-details-d1.html'
       },
       {
         meta: 'CHARACTER · GRAPHIC',
         title: 'YEONDONGI',
         description: '연동이 캐릭터 디자인',
-        image: 'assets/img/portfolio/연동이메인.png',
+        image: 'assets/img/portfolio/연동이메인.webp',
         link: 'portfolio-details-d3.html'
       },
       {
         meta: 'AI · DETAIL PAGE',
         title: 'TORRIDEN DETAIL PAGE',
         description: 'AI 토리든 상세페이지',
-        image: 'assets/img/portfolio/토리든메인.png',
+        image: 'assets/img/portfolio/토리든메인.webp',
         link: 'portfolio-details-s3.html'
       },
       {
         meta: 'BRANDING',
         title: 'ADEN BLANC REBRANDING',
         description: 'AI 아덴 리브랜딩 페이지',
-        image: 'assets/img/portfolio/리브랜딩메인.png',
+        image: 'assets/img/portfolio/리브랜딩메인.webp',
         link: 'portfolio-details-r1.html'
       },
       {
         meta: 'DETAIL PAGE',
         title: 'BE GLOW',
         description: '파우더팩트 상세페이지',
-        image: 'assets/img/portfolio/비글로우메인.png',
+        image: 'assets/img/portfolio/비글로우메인.webp',
         link: 'portfolio-details-s1.html'
       },
       {
         meta: 'GRAPHIC · POSTER',
         title: 'POSTER DESIGN',
         description: '청년이있어 포스터',
-        image: 'assets/img/portfolio/포스터메인.png',
+        image: 'assets/img/portfolio/포스터메인.webp',
         link: 'portfolio-details-d2.html'
       },
       {
         meta: 'AI · DETAIL PAGE',
         title: 'UV UMBRELLA DETAIL PAGE',
         description: 'AI 우양산 상세페이지',
-        image: 'assets/img/portfolio/우양산메인.png',
+        image: 'assets/img/portfolio/우양산메인.webp',
         link: 'portfolio-details-s4.html'
       },
       {
         meta: 'DETAIL PAGE',
         title: 'CK DETAIL PAGE',
         description: 'CK 상세페이지',
-        image: 'assets/img/portfolio/ck메인.png',
+        image: 'assets/img/portfolio/ck메인.webp',
         link: 'portfolio-details-s2.html'
       }
     ],
@@ -277,63 +277,63 @@
         meta: 'AI VIDEO · CHARACTER',
         title: 'DENY VIDEO',
         description: 'AI 데니 애니메이션',
-        image: 'assets/img/portfolio/데니영상메인.png',
+        image: 'assets/img/portfolio/데니영상메인.webp',
         link: 'portfolio-details-m1.html'
       },
       {
         meta: 'AI VIDEO · PROMOTION',
         title: 'CENTUM AI VIDEO',
         description: 'AI 센텀직업전문학교 홍보영상',
-        image: 'assets/img/portfolio/센텀ai메인.png',
+        image: 'assets/img/portfolio/센텀ai메인.webp',
         link: 'portfolio-details-m4.html'
       },
       {
         meta: 'MOTION GRAPHIC · PRODUCT',
         title: 'STANLEY',
         description: 'AI 스탠리 모션그래픽',
-        image: 'assets/img/portfolio/스탠리메인.png',
+        image: 'assets/img/portfolio/스탠리메인.webp',
         link: 'portfolio-details-m2.html'
       },
       {
         meta: 'VIDEO · MOTION',
         title: 'CK VIDEO',
         description: 'CK 영상 프로젝트',
-        image: 'assets/img/portfolio/ck영상메인.png',
+        image: 'assets/img/portfolio/ck영상메인.webp',
         link: 'portfolio-details-m6.html'
       },
       {
         meta: 'VIDEO · MOTION',
         title: '튜이드 VIDEO',
         description: '튜이드 영상 프로젝트',
-        image: 'assets/img/portfolio/튜이드영상메인.png',
+        image: 'assets/img/portfolio/튜이드영상메인.webp',
         link: 'portfolio-details-m7.html'
       },
       {
         meta: 'SHORTFORM · FOOD VIDEO',
         title: 'KIMCHI SHORTFORM',
         description: '김치 숙성과정 숏폼 영상',
-        image: 'assets/img/portfolio/김치 한상과 재생 버튼(1).png',
+        image: 'assets/img/portfolio/김치 한상과 재생 버튼(1).webp',
         link: 'portfolio-details-m9.html'
       },
       {
         meta: 'PROMOTION VIDEO',
         title: 'CENTUM VIDEO',
         description: '센텀직업전문학교 홍보영상',
-        image: 'assets/img/portfolio/센텀메인.png',
+        image: 'assets/img/portfolio/센텀메인.webp',
         link: 'portfolio-details-m5.html'
       },
       {
         meta: 'BRAND VIDEO',
         title: 'ADEN BLANC',
         description: '아덴블랑제리 브랜드 영상',
-        image: 'assets/img/portfolio/아덴블랑메인.png',
+        image: 'assets/img/portfolio/아덴블랑메인.webp',
         link: 'portfolio-details-m3.html'
       },
       {
         meta: 'VIDEO · PROMOTION',
         title: 'BRAND FESTA',
         description: '브랜드페스타 영상 프로젝트',
-        image: 'assets/img/portfolio/부산브랜드페스타메인.png',
+        image: 'assets/img/portfolio/부산브랜드페스타메인.webp',
         link: 'portfolio-details-m8.html'
       }
     ],
@@ -343,7 +343,7 @@
         meta: 'WEB · PUBLISHING',
         title: 'ADEN WEBSITE',
         description: 'ADEN 카페 웹사이트',
-        image: 'assets/img/portfolio/아덴웹메인.png',
+        image: 'assets/img/portfolio/아덴웹메인.webp',
         link: 'https://honeypop0613.github.io/aden-website/'
       }
     ]
@@ -388,7 +388,7 @@
 
     const mediaMarkup = project.video
       ? `<video src="${project.video}" muted playsinline preload="metadata" aria-label="${project.title} 영상 미리보기"></video>`
-      : `<img src="${project.image}" alt="${project.title} 프로젝트 대표 이미지">`;
+      : `<img src="${project.image}" alt="${project.title} 프로젝트 대표 이미지" loading="lazy" decoding="async">`;
 
     card.innerHTML = `
       <div class="portfolio-project-thumb">
