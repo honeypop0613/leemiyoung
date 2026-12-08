@@ -31,9 +31,6 @@
     document.querySelector('body').classList.toggle('mobile-nav-active');
     mobileNavToggleBtn.classList.toggle('bi-list');
     mobileNavToggleBtn.classList.toggle('bi-x');
-    const open = document.body.classList.contains('mobile-nav-active');
-    mobileNavToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    mobileNavToggleBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
   }
   mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
 
@@ -214,63 +211,63 @@
         meta: 'TEAM PROJECT · REBRANDING',
         title: 'PROJECT TEAM',
         description: '아덴블랑제리 센텀 리브랜딩 팀프로젝트',
-        image: 'assets/img/portfolio/team/cardnews/팀프로젝트대문.webp',
+        image: 'assets/img/portfolio/team/cardnews/팀프로젝트대문.png',
         link: 'portfolio-details-t2.html'
       },
       {
         meta: 'GRAPHIC · CHARACTER',
         title: 'MAGIC SHOP',
         description: '매직샵 캐릭터 디자인',
-        image: 'assets/img/portfolio/매직샵메.webp',
+        image: 'assets/img/portfolio/매직샵메.png',
         link: 'portfolio-details-d1.html'
       },
       {
         meta: 'CHARACTER · GRAPHIC',
         title: 'YEONDONGI',
         description: '연동이 캐릭터 디자인',
-        image: 'assets/img/portfolio/연동이메인.webp',
+        image: 'assets/img/portfolio/연동이메인.png',
         link: 'portfolio-details-d3.html'
       },
       {
         meta: 'AI · DETAIL PAGE',
         title: 'TORRIDEN DETAIL PAGE',
         description: 'AI 토리든 상세페이지',
-        image: 'assets/img/portfolio/토리든메인.webp',
+        image: 'assets/img/portfolio/토리든메인.png',
         link: 'portfolio-details-s3.html'
       },
       {
         meta: 'BRANDING',
         title: 'ADEN BLANC REBRANDING',
         description: 'AI 아덴 리브랜딩 페이지',
-        image: 'assets/img/portfolio/리브랜딩메인.webp',
+        image: 'assets/img/portfolio/리브랜딩메인.png',
         link: 'portfolio-details-r1.html'
       },
       {
         meta: 'DETAIL PAGE',
         title: 'BE GLOW',
         description: '파우더팩트 상세페이지',
-        image: 'assets/img/portfolio/비글로우메인.webp',
+        image: 'assets/img/portfolio/비글로우메인.png',
         link: 'portfolio-details-s1.html'
       },
       {
         meta: 'GRAPHIC · POSTER',
         title: 'POSTER DESIGN',
         description: '청년이있어 포스터',
-        image: 'assets/img/portfolio/포스터메인.webp',
+        image: 'assets/img/portfolio/포스터메인.png',
         link: 'portfolio-details-d2.html'
       },
       {
         meta: 'AI · DETAIL PAGE',
         title: 'UV UMBRELLA DETAIL PAGE',
         description: 'AI 우양산 상세페이지',
-        image: 'assets/img/portfolio/우양산메인.webp',
+        image: 'assets/img/portfolio/우양산메인.png',
         link: 'portfolio-details-s4.html'
       },
       {
         meta: 'DETAIL PAGE',
         title: 'CK DETAIL PAGE',
         description: 'CK 상세페이지',
-        image: 'assets/img/portfolio/ck메인.webp',
+        image: 'assets/img/portfolio/ck메인.png',
         link: 'portfolio-details-s2.html'
       }
     ],
@@ -280,63 +277,63 @@
         meta: 'AI VIDEO · CHARACTER',
         title: 'DENY VIDEO',
         description: 'AI 데니 애니메이션',
-        image: 'assets/img/portfolio/데니영상메인.webp',
+        image: 'assets/img/portfolio/데니영상메인.png',
         link: 'portfolio-details-m1.html'
       },
       {
         meta: 'AI VIDEO · PROMOTION',
         title: 'CENTUM AI VIDEO',
         description: 'AI 센텀직업전문학교 홍보영상',
-        image: 'assets/img/portfolio/센텀ai메인.webp',
+        image: 'assets/img/portfolio/센텀ai메인.png',
         link: 'portfolio-details-m4.html'
       },
       {
         meta: 'MOTION GRAPHIC · PRODUCT',
         title: 'STANLEY',
         description: 'AI 스탠리 모션그래픽',
-        image: 'assets/img/portfolio/스탠리메인.webp',
+        image: 'assets/img/portfolio/스탠리메인.png',
         link: 'portfolio-details-m2.html'
       },
       {
         meta: 'VIDEO · MOTION',
         title: 'CK VIDEO',
         description: 'CK 영상 프로젝트',
-        image: 'assets/img/portfolio/ck영상메인.webp',
+        image: 'assets/img/portfolio/ck영상메인.png',
         link: 'portfolio-details-m6.html'
       },
       {
         meta: 'VIDEO · MOTION',
         title: '튜이드 VIDEO',
         description: '튜이드 영상 프로젝트',
-        image: 'assets/img/portfolio/튜이드영상메인.webp',
+        image: 'assets/img/portfolio/튜이드영상메인.png',
         link: 'portfolio-details-m7.html'
       },
       {
         meta: 'SHORTFORM · FOOD VIDEO',
         title: 'KIMCHI SHORTFORM',
         description: '김치 숙성과정 숏폼 영상',
-        image: 'assets/img/portfolio/김치 한상과 재생 버튼(1).webp',
+        image: 'assets/img/portfolio/김치 한상과 재생 버튼(1).png',
         link: 'portfolio-details-m9.html'
       },
       {
         meta: 'PROMOTION VIDEO',
         title: 'CENTUM VIDEO',
         description: '센텀직업전문학교 홍보영상',
-        image: 'assets/img/portfolio/센텀메인.webp',
+        image: 'assets/img/portfolio/센텀메인.png',
         link: 'portfolio-details-m5.html'
       },
       {
         meta: 'BRAND VIDEO',
         title: 'ADEN BLANC',
         description: '아덴블랑제리 브랜드 영상',
-        image: 'assets/img/portfolio/아덴블랑메인.webp',
+        image: 'assets/img/portfolio/아덴블랑메인.png',
         link: 'portfolio-details-m3.html'
       },
       {
         meta: 'VIDEO · PROMOTION',
         title: 'BRAND FESTA',
         description: '브랜드페스타 영상 프로젝트',
-        image: 'assets/img/portfolio/부산브랜드페스타메인.webp',
+        image: 'assets/img/portfolio/부산브랜드페스타메인.png',
         link: 'portfolio-details-m8.html'
       }
     ],
@@ -346,7 +343,7 @@
         meta: 'WEB · PUBLISHING',
         title: 'ADEN WEBSITE',
         description: 'ADEN 카페 웹사이트',
-        image: 'assets/img/portfolio/아덴웹메인.webp',
+        image: 'assets/img/portfolio/아덴웹메인.png',
         link: 'https://honeypop0613.github.io/aden-website/'
       }
     ]
@@ -386,19 +383,12 @@
     const card = document.createElement('a');
     card.className = 'portfolio-project-card';
     card.href = project.link;
-    if (/^https?:\/\//.test(project.link)) {
-      card.target = '_blank';
-      card.rel = 'noopener noreferrer';
-    } else {
-      // Remember the open category so the detail page's back button returns here
-      card.addEventListener('click', () => {
-        try { sessionStorage.setItem('portfolioCategory', currentPortfolioCategory || ''); } catch (e) {}
-      });
-    }
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
 
     const mediaMarkup = project.video
       ? `<video src="${project.video}" muted playsinline preload="metadata" aria-label="${project.title} 영상 미리보기"></video>`
-      : `<img src="${project.image}" alt="${project.title} 프로젝트 대표 이미지" loading="lazy" decoding="async">`;
+      : `<img src="${project.image}" alt="${project.title} 프로젝트 대표 이미지">`;
 
     card.innerHTML = `
       <div class="portfolio-project-thumb">
@@ -422,10 +412,7 @@
     return col;
   }
 
-  let currentPortfolioCategory = null;
-
   function openPortfolioCategory(category) {
-    currentPortfolioCategory = category;
     if (!portfolioCategoryHome || !portfolioProjectView || !portfolioProjectGrid) return;
 
     const projects = portfolioProjects[category] || [];
@@ -447,12 +434,6 @@
       empty.textContent = '등록된 프로젝트를 준비 중입니다.';
       portfolioProjectGrid.appendChild(empty);
     }
-
-    document.querySelectorAll('[data-portfolio-switch]').forEach(btn => {
-      const on = btn.getAttribute('data-portfolio-switch') === category;
-      btn.classList.toggle('is-active', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
 
     portfolioCategoryHome.hidden = true;
     portfolioProjectView.hidden = false;
@@ -484,26 +465,6 @@
       openPortfolioCategory(button.getAttribute('data-portfolio-category'));
     });
   });
-
-  document.querySelectorAll('[data-portfolio-switch]').forEach(btn => {
-    btn.addEventListener('click', () => openPortfolioCategory(btn.getAttribute('data-portfolio-switch')));
-  });
-
-  // Coming back from a detail page: reopen the category that was being viewed
-  try {
-    const savedCategory = sessionStorage.getItem('portfolioCategory');
-    if (savedCategory && location.hash === '#portfolio' && portfolioProjects[savedCategory]) {
-      window.addEventListener('load', () => {
-        openPortfolioCategory(savedCategory);
-        setTimeout(() => {
-          const section = document.querySelector('#portfolio');
-          const headerHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fixed-header-height')) || 78;
-          if (section) window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - headerHeight, behavior: 'auto' });
-        }, 400);
-      });
-    }
-    sessionStorage.removeItem('portfolioCategory');
-  } catch (e) {}
 
   if (portfolioProjectBack) {
     portfolioProjectBack.addEventListener('click', closePortfolioCategory);
