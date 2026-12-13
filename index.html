@@ -144,6 +144,23 @@ section.sec{padding:clamp(72px,10vw,128px) 0}
 footer{background:#111014;color:#8f899c;font-size:13px;padding:24px 0 36px;border-top:1px solid rgba(255,255,255,.1)}
 @media(max-width:800px){.ct{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cue i,.cue.on{animation:none}}
+
+/* 마지막 장면: 머문 시간 타이머 (실버 바 오도미터) */
+.pan h1,.pan small{transition:opacity .9s}
+.stage.done .pan:last-child h1,.stage.done .pan:last-child small{opacity:0}
+#stay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2vw,26px);opacity:0;transform:scale(.96);transition:opacity 1s .5s,transform 1s .5s;pointer-events:none}
+.stage.done #stay{opacity:1;transform:none}
+#stay .bar{padding:clamp(3px,.5vw,8px);border-radius:clamp(14px,2.6vw,44px);background:linear-gradient(180deg,#fbfbfd 0%,#d9dbe2 18%,#a9adb8 42%,#f2f3f6 58%,#bfc2cb 78%,#8e929d 100%);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#stay .in{display:flex;align-items:stretch;border-radius:clamp(11px,2.1vw,36px);background:linear-gradient(180deg,#d7d9df,#f7f8fa 30%,#c5c8d0 70%,#e9eaee);padding:clamp(8px,1.4vw,24px) clamp(10px,1.7vw,30px);gap:clamp(6px,1.4vw,24px)}
+#stay .g{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,.8vw,14px)}
+#stay .reels{display:flex;gap:clamp(2px,.4vw,8px);font-size:clamp(44px,10.8vw,156px);font-weight:500;font-variant-numeric:tabular-nums;line-height:1}
+#stay .dg{position:relative;display:block;overflow:hidden;width:.74em;height:1.3em;border-radius:clamp(5px,.9vw,16px);background:linear-gradient(180deg,#0e0d12,#25222d 50%,#0e0d12);color:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 .12em .16em rgba(0,0,0,.7),inset 0 -.12em .16em rgba(0,0,0,.7)}
+#stay .rl{display:flex;flex-direction:column;transition:transform .8s cubic-bezier(.22,1.3,.36,1)}
+#stay .rl span{display:block;height:1.3em;line-height:1.3em;text-align:center}
+#stay .g small{font-size:clamp(9px,1.4vw,22px);letter-spacing:.24em;color:#55525e;font-weight:700}
+#stay .colon{align-self:flex-start;margin-top:.32em;font-size:clamp(30px,7.4vw,108px);line-height:1;color:#55525e;font-weight:300}
+#stay .lbl{font-size:clamp(11px,1.1vw,16px);letter-spacing:.28em;color:#a9a3b6}
+@media(prefers-reduced-motion:reduce){#stay,#stay .rl,.pan h1,.pan small{transition:none}}
 </style>
 </head>
 <body>
@@ -153,6 +170,7 @@ footer{background:#111014;color:#8f899c;font-size:13px;padding:24px 0 36px;borde
     <svg id="rig" aria-hidden="true"><line id="rope"/></svg>
     <div class="obj" id="obj" aria-hidden="true"><div class="sc"><div class="box" id="box"></div></div><div class="ring"></div></div>
   </div>
+  <div id="stay" aria-label="이 페이지에 머문 시간"><div class="bar"><div class="in"></div></div><span class="lbl">TIME SPENT HERE</span></div>
   <div class="mark" id="mark">LEE MI YOUNG.</div>
   <div class="hd" id="hd"><a class="logo" href="#hero">LEE MI YOUNG<span>.</span></a><nav><a href="#about">About</a><a href="#featured-projects">Work</a><a href="#contact">Contact</a></nav></div>
   <a class="cue" id="cue" href="#featured-projects">작업 보러 가기<i></i></a>
@@ -252,13 +270,13 @@ const tick=now=>{let el=(now-t0)/1000;
 const finish=()=>{cancelAnimationFrame(raf);idx=steps.length;
  pans.forEach(p=>p.style.clipPath='inset(0 0 0 0)');$('rig').style.display='none';$('obj').style.display='none';
  $('mark').style.display='none';$('hd').classList.add('on');$('cue').classList.add('on');
- $('skip').hidden=true;$('replay').hidden=false};
+ $('skip').hidden=true;$('replay').hidden=false;stage.classList.add('done')};
 
 const start=()=>{cancelAnimationFrame(raf);setGeo();
  $('rig').style.display='';$('obj').style.display='';$('mark').style.display='';
  pans.forEach((p,i)=>p.style.clipPath=i?'inset(0 100% 0 0)':'');$('rig').classList.toggle('light',W1[0][2]=='#ffffff');$('mark').style.color=W1[0][2];
  $('hd').classList.remove('on');$('cue').classList.remove('on');$('skip').hidden=false;$('replay').hidden=true;
- build();idx=0;t0=performance.now();raf=requestAnimationFrame(tick)};
+ stage.classList.remove('done');build();idx=0;t0=performance.now();raf=requestAnimationFrame(tick)};
 
 $('skip').onclick=finish;
 $('replay').onclick=()=>{scrollTo({top:0});start()};
@@ -266,6 +284,15 @@ addEventListener('resize',()=>{if(idx<steps.length)setGeo()});
 /* 인트로는 한 세션에 한 번만, 다른 섹션 주소로 들어오면 바로 멈춘 화면 */
 let seen=false;try{seen=sessionStorage.getItem('introSeen')=='1';sessionStorage.setItem('introSeen','1')}catch(e){}
 if(reduce||seen||(location.hash&&location.hash!='#hero'))finish();else start();
+
+
+/* 머문 시간 타이머 */
+{const reel=()=>`<span class="dg"><span class="rl">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<span>${n}</span>`).join('')}</span></span>`;
+ document.querySelector('#stay .in').innerHTML=['HOURS','MIN','SEC'].map((u,i)=>`${i?'<span class="colon">:</span>':''}<div class="g"><div class="reels">${reel()}${reel()}</div><small>${u}</small></div>`).join('');
+ const rls=[...document.querySelectorAll('#stay .rl')],t0=performance.now();
+ const upd=()=>{const s=Math.floor((performance.now()-t0)/1000),v=[Math.floor(s/3600)%100,Math.floor(s/60)%60,s%60];
+  v.flatMap(x=>[Math.floor(x/10),x%10]).forEach((d,i)=>rls[i].style.transform=`translateY(${-d*10}%)`)};
+ upd();setInterval(upd,250);}
 
 /* 대표 작업 3D 캐러셀 (기존 사이트와 같은 동작) */
 {
