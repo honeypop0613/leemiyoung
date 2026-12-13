@@ -12,10 +12,9 @@
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   var a=document.createElement('a');a.className='mybk';a.href='index.html#featured-projects';a.setAttribute('aria-label','포트폴리오로 돌아가기');
   a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="mybk-tip">포트폴리오로</span>';
-  a.addEventListener('click',function(e){
-    var r=document.referrer,same=false;try{same=r&&new URL(r).origin==location.origin}catch(x){}
-    if(same&&history.length>1){e.preventDefault();history.back()}
-  });
+  var from='featured-projects';try{from=sessionStorage.getItem('myFrom')||from}catch(x){}
+  if(!/^(featured-projects|cat-\w+)$/.test(from))from='featured-projects';
+  a.href='index.html#'+from;
   document.body.appendChild(a);
   /* 페이지 자체 상단 메뉴가 고정돼 있으면 그 아래로 */
   function place(){
