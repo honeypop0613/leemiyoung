@@ -228,7 +228,7 @@ const W1=[
  ['브랜드를 그리고','#1f3b6e','#ffffff','Branding & detail page'],
  ['영상으로 움직이고','#ffd84a','#1c1a22','Video, motion & AI'],
  ['웹으로 연결합니다','#bfe0fb','#12304d','Web design & publishing'],
- ['이미영입니다','#111014','#ffffff','Lee Mi Young']
+ ['지금부터,<br>당신의 시간입니다','#111014','#ffffff','']
 ];
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -270,7 +270,7 @@ const tick=now=>{let el=(now-t0)/1000;
 const finish=()=>{cancelAnimationFrame(raf);idx=steps.length;
  pans.forEach(p=>p.style.clipPath='inset(0 0 0 0)');$('rig').style.display='none';$('obj').style.display='none';
  $('mark').style.display='none';$('hd').classList.add('on');$('cue').classList.add('on');
- $('skip').hidden=true;$('replay').hidden=false;stage.classList.add('done')};
+ $('skip').hidden=true;$('replay').hidden=false;stage.classList.add('done');window.stayT0=performance.now()};
 
 const start=()=>{cancelAnimationFrame(raf);setGeo();
  $('rig').style.display='';$('obj').style.display='';$('mark').style.display='';
@@ -289,8 +289,8 @@ if(reduce||seen||(location.hash&&location.hash!='#hero'))finish();else start();
 /* 머문 시간 타이머 */
 {const reel=()=>`<span class="dg"><span class="rl">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<span>${n}</span>`).join('')}</span></span>`;
  document.querySelector('#stay .in').innerHTML=['HOURS','MIN','SEC'].map((u,i)=>`${i?'<span class="colon">:</span>':''}<div class="g"><div class="reels">${reel()}${reel()}</div><small>${u}</small></div>`).join('');
- const rls=[...document.querySelectorAll('#stay .rl')],t0=performance.now();
- const upd=()=>{const s=Math.floor((performance.now()-t0)/1000),v=[Math.floor(s/3600)%100,Math.floor(s/60)%60,s%60];
+ const rls=[...document.querySelectorAll('#stay .rl')];
+ const upd=()=>{const s=Math.max(0,Math.floor((performance.now()-(window.stayT0||performance.now()))/1000)),v=[Math.floor(s/3600)%100,Math.floor(s/60)%60,s%60];
   v.flatMap(x=>[Math.floor(x/10),x%10]).forEach((d,i)=>rls[i].style.transform=`translateY(${-d*10}%)`)};
  upd();setInterval(upd,250);}
 
