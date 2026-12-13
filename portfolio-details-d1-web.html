@@ -235,6 +235,8 @@ footer{background:#2B1A47;color:#D8C9EE;font-size:13px;text-align:center;padding
  *,*::before,*::after{animation:none!important;transition:none!important}
  .rv{opacity:1;transform:none}.msg{opacity:1;transform:none}.potions .bottle i::after{height:70%}html{scroll-behavior:auto}
 }
+/* 데스크톱에서 브라우저 75% 배율처럼 보이게 */
+@media(min-width:1200px){html{zoom:.75}.mybk{zoom:calc(4/3)}.hero{min-height:calc(100svh/.75)}.close{min-height:calc(90svh/.75)}}
 </style>
 </head>
 <body>
@@ -507,9 +509,10 @@ addEventListener('resize', update); update();
 if (!reduce && matchMedia('(pointer:fine)').matches) {
   let last = 0; const cols = ['#FF9BE4', '#B27CF0', '#FFD66B', '#fff'];
   addEventListener('pointermove', e => {
+    const Z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
     const t = performance.now(); if (t - last < 45) return; last = t;
     const s = document.createElement('i'); s.className = 'trail';
-    s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;--c:${cols[Math.floor(Math.random()*4)]}`;
+    s.style.cssText = `left:${e.clientX / Z}px;top:${e.clientY / Z}px;--c:${cols[Math.floor(Math.random()*4)]}`;
     document.body.appendChild(s); setTimeout(() => s.remove(), 800);
   }, { passive: true });
 }
