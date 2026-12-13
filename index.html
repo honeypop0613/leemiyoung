@@ -341,13 +341,19 @@ const P={
   ['WEB · PUBLISHING','ADEN WEBSITE','ADEN 카페 웹사이트','assets/img/portfolio/아덴웹메인.png','https://honeypop0613.github.io/aden-website/']]]
 };
 const home=$('cat-home'),view=$('cat-view'),sec=$('portfolio');
-const open=k=>{const [kick,title,list]=P[k];$('cv-kicker').textContent=kick;$('cv-title').textContent=title;
+let curCat='';
+const open=(k,smooth=true)=>{curCat=k;const [kick,title,list]=P[k];$('cv-kicker').textContent=kick;$('cv-title').textContent=title;
  $('cv-grid').innerHTML=list.map(([m,t,d,img,u])=>`<a class="pj" href="${encodeURI(u)}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':''}><div class="ph"><img src="${encodeURI(img)}" alt="${t}" loading="lazy"></div><small>${m}</small><b>${t}</b><p>${d}</p></a>`).join('');
- home.hidden=true;view.hidden=false;sec.scrollIntoView({behavior:'smooth'})};
+ home.hidden=true;view.hidden=false;sec.scrollIntoView({behavior:smooth?'smooth':'auto'})};
 const cs=[...document.querySelectorAll('.cat[data-cat]')],act=b=>cs.forEach(c=>c.classList.toggle('on',c==b));
 cs.forEach(b=>{b.addEventListener('mouseenter',()=>act(b));b.addEventListener('focus',()=>act(b));
  b.onclick=()=>{if(matchMedia('(hover:none)').matches&&innerWidth>800&&!b.classList.contains('on')){act(b);return}open(b.dataset.cat)}});
-$('cat-back').onclick=()=>{view.hidden=true;home.hidden=false;sec.scrollIntoView({behavior:'smooth'})};
+$('cat-back').onclick=()=>{curCat='';view.hidden=true;home.hidden=false;sec.scrollIntoView({behavior:'smooth'})};
+/* 작업에서 뒤로 버튼을 누르면 들어온 곳으로: 대표작 → Selected projects, 분야 목록 → 그 분야 */
+const mark=v=>{try{sessionStorage.setItem('myFrom',v)}catch(e){}};
+$('cv-grid').addEventListener('click',e=>{if(e.target.closest('.pj'))mark('cat-'+curCat)});
+document.querySelectorAll('.card3').forEach(c=>c.addEventListener('click',()=>mark('featured-projects')));
+const hm=location.hash.match(/^#cat-(\w+)$/);if(hm&&P[hm[1]]){const go=()=>{open(hm[1],false);scrollTo(0,sec.querySelector('.wrap').getBoundingClientRect().top+scrollY-($('hd').offsetHeight||72)-32)};go();addEventListener('load',()=>setTimeout(go,60))}
 }
 
 
