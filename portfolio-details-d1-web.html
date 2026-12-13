@@ -121,6 +121,11 @@ h1,h2,h3{font-family:Gaegu,Pretendard,sans-serif;font-weight:700;line-height:1.0
 .fbtn:hover img{animation:hop .5s}
 .fbtn[aria-pressed=true]{box-shadow:0 0 0 3px var(--plum),0 16px 30px rgba(91,59,140,.2);transform:translateY(-6px)}
 .fbtn:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.fbtn{position:relative;overflow:hidden}
+.fbtn::after{content:"";position:absolute;left:14%;right:14%;bottom:6px;height:3px;border-radius:3px;background:var(--plum);transform:scaleX(0);transform-origin:left}
+.roster.auto .fbtn[aria-pressed=true]::after{animation:prog 2s linear forwards}
+.autohint{font-size:14px;color:var(--sub);margin:10px 0 0;text-align:right}
+@keyframes prog{to{transform:scaleX(1)}}
 .panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:30px;background:#fff;border-radius:34px;padding:clamp(22px,4vw,48px)}
 .pchar{background:color-mix(in srgb,var(--c) 55%,#fff);border-radius:28px;padding:8%;transition:background .4s}
 .pchar img{width:100%;aspect-ratio:720/680;object-fit:contain}
@@ -304,6 +309,7 @@ footer{background:#2B1A47;color:#D8C9EE;font-size:13px;text-align:center;padding
   <div class="rv"><p class="kick">일곱 친구 코너 · Character world</p><h2 class="big">각자의 방식으로 작은 마법을 발견하는 친구들</h2>
    <p class="lede">MAGIC SHOP은 바쁜 일상 속 작은 즐거움을 발견하는 캐릭터 라이프스타일 채널이에요. 일곱 친구가 좋아하는 것을 만들고, 경험하고, 기록하며 평범한 하루를 조금 특별한 순간으로 바꿉니다. 친구를 눌러 보세요.</p></div>
   <ul class="roster rv" id="roster"></ul>
+  <p class="autohint" id="autohint">2초마다 다음 친구로 넘어가요. 친구를 누르면 그 친구에서 잠시 멈춰요.</p>
   <div class="panel rv" id="panel" aria-live="polite">
    <div class="pchar" id="pchar"><img id="pimg" src="assets/img/magicshop-web/f_tomi.webp" alt=""></div>
    <div class="pinfo">
@@ -413,7 +419,9 @@ document.querySelectorAll('.rv').forEach(el => reduce ? el.classList.add('in') :
 const roster = document.getElementById('roster');
 roster.innerHTML = F.map((f, i) => `<li><button class="fbtn" data-i="${i}" aria-pressed="${i===0}" style="--c:${f.c}"><img src="assets/img/magicshop-web/f_${f.id}.webp" alt=""><b>${f.ko}</b></button></li>`).join('');
 const pchar = document.getElementById('pchar'), pimg = document.getElementById('pimg');
+let cur = 0;
 const pick = i => {
+  cur = i;
   const f = F[i];
   roster.querySelectorAll('.fbtn').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i));
   pchar.style.setProperty('--c', f.c);
@@ -425,8 +433,34 @@ const pick = i => {
   document.getElementById('pcap').textContent = '에피소드 · ' + f.ep;
   pchar.classList.remove('pop'); void pchar.offsetWidth; pchar.classList.add('pop');
 };
-roster.addEventListener('click', e => { const b = e.target.closest('.fbtn'); if (b) pick(+b.dataset.i); });
 pick(0);
+// auto-advance every 2s while the friends area is on screen; a click holds that friend for 5s, hovering pauses
+let auto = null, hold = null, vis = false, hover = false, held = false;
+const stopAuto = () => { clearInterval(auto); auto = null; roster.classList.remove('auto'); };
+const restartBar = () => { roster.classList.remove('auto'); void roster.offsetWidth; roster.classList.add('auto'); };
+const startAuto = () => {
+  stopAuto();
+  if (reduce || !vis || hover || held) return;
+  restartBar();
+  auto = setInterval(() => { pick((cur + 1) % F.length); restartBar(); }, 2000);
+};
+roster.addEventListener('click', e => {
+  const b = e.target.closest('.fbtn'); if (!b) return;
+  pick(+b.dataset.i); stopAuto(); held = true;
+  clearTimeout(hold); hold = setTimeout(() => { held = false; startAuto(); }, 5000);
+});
+const fzone = document.getElementById('friends');
+for (const el of [roster, document.getElementById('panel')]) {
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; stopAuto(); } });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; startAuto(); } });
+}
+roster.addEventListener('focusin', () => { hover = true; stopAuto(); });
+roster.addEventListener('focusout', () => { hover = false; startAuto(); });
+new IntersectionObserver(es => es.forEach(e => {
+  vis = e.isIntersecting;
+  if (vis) { held = false; startAuto(); } else stopAuto();
+}), { threshold: .25 }).observe(document.getElementById('panel'));
+if (reduce) document.getElementById('autohint').hidden = true;
 // potions fill each time they come into view; click copies hex
 const potions = document.getElementById('potions');
 const toast = document.getElementById('toast'); let tt;
