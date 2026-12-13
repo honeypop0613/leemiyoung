@@ -203,6 +203,8 @@ footer{background:#111014;color:#8f899c;font-size:13px;padding:24px 0 36px;borde
 <script>
 {
 const W1=[
+ ['','#f4f2ee','#1c1a22',''],
+ ['','#f4f2ee','#1c1a22',''],
  ['사람을 먼저 이해하는','#6d4fd8','#ffffff','Empathy first'],
  ['비주얼 디자이너!','#f6c9e8','#2a1630','Visual designer'],
  ['브랜드를 그리고','#1f3b6e','#ffffff','Branding & detail page'],
@@ -213,7 +215,7 @@ const W1=[
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stage=document.querySelector('.stage');
-$('panels').innerHTML=W1.map((w,i)=>`<div class="pan" style="background:${w[1]};color:${w[2]};${i?'clip-path:inset(0 100% 0 0)':''}"><small>${w[3]}</small><h1>${w[0]}</h1></div>`).join('');
+$('panels').innerHTML=W1.map((w,i)=>`<div class="pan" style="background:${w[1]};color:${w[2]};${i?'clip-path:inset(0 100% 0 0)':''}">${w[0]?`<small>${w[3]}</small><h1>${w[0]}</h1>`:''}</div>`).join('');
 const pans=[...document.querySelectorAll('.pan')];
 
 /* 시계추 */
