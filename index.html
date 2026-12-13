@@ -147,6 +147,7 @@ footer{background:#111014;color:#8f899c;font-size:13px;padding:24px 0 36px;borde
 
 /* 마지막 장면: 머문 시간 타이머 (실버 바 오도미터) */
 .pan h1,.pan small{transition:opacity .9s}
+.pan h1.out{opacity:0}
 .stage.done .pan:last-child h1,.stage.done .pan:last-child small{opacity:0}
 #stay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2vw,26px);opacity:0;transform:scale(.96);transition:opacity 1s .5s,transform 1s .5s;pointer-events:none}
 .stage.done #stay{opacity:1;transform:none}
@@ -228,7 +229,7 @@ const W1=[
  ['브랜드를 그리고','#1f3b6e','#ffffff','Branding & detail page'],
  ['영상으로 움직이고','#ffd84a','#1c1a22','Video, motion & AI'],
  ['웹으로 연결합니다','#bfe0fb','#12304d','Web design & publishing'],
- ['지금부터,<br>당신의 시간입니다','#111014','#ffffff','']
+ ['지금부터,','#111014','#ffffff','']
 ];
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -264,15 +265,24 @@ const build=()=>{
 let raf,t0,idx=0;
 const tick=now=>{let el=(now-t0)/1000;
  while(idx<steps.length&&el>=steps[idx].d){const s=steps[idx];idx++;el-=s.d;t0+=s.d*1000;s.f(1)}
- if(idx<steps.length){steps[idx].f(el/steps[idx].d);raf=requestAnimationFrame(tick)}else finish()};
+ if(idx<steps.length){steps[idx].f(el/steps[idx].d);raf=requestAnimationFrame(tick)}else outro()};
+
+/* 마지막: "지금부터," 사라짐 → "당신의 시간입니다" 나왔다 사라짐 → 타이머 */
+let outT=[];const clearOut=()=>{outT.forEach(clearTimeout);outT=[]};
+const lastH=()=>pans[pans.length-1].querySelector('h1');
+const outro=()=>{idx=steps.length;const h=lastH();$('rig').style.display='none';$('obj').style.display='none';
+ outT.push(setTimeout(()=>h.classList.add('out'),700));
+ outT.push(setTimeout(()=>{h.textContent='당신의 시간입니다';h.classList.remove('out')},1700));
+ outT.push(setTimeout(()=>h.classList.add('out'),3900));
+ outT.push(setTimeout(finish,4700))};
 
 /* 멈춘 화면: 이름 + 메뉴 + 스크롤 안내 */
-const finish=()=>{cancelAnimationFrame(raf);idx=steps.length;
+const finish=()=>{cancelAnimationFrame(raf);clearOut();idx=steps.length;
  pans.forEach(p=>p.style.clipPath='inset(0 0 0 0)');$('rig').style.display='none';$('obj').style.display='none';
  $('mark').style.display='none';$('hd').classList.add('on');$('cue').classList.add('on');
  $('skip').hidden=true;$('replay').hidden=false;stage.classList.add('done');window.stayT0=performance.now()};
 
-const start=()=>{cancelAnimationFrame(raf);setGeo();
+const start=()=>{cancelAnimationFrame(raf);clearOut();{const h=lastH();h.textContent='지금부터,';h.classList.remove('out')}setGeo();
  $('rig').style.display='';$('obj').style.display='';$('mark').style.display='';
  pans.forEach((p,i)=>p.style.clipPath=i?'inset(0 100% 0 0)':'');$('rig').classList.toggle('light',W1[0][2]=='#ffffff');$('mark').style.color=W1[0][2];
  $('hd').classList.remove('on');$('cue').classList.remove('on');$('skip').hidden=false;$('replay').hidden=true;
