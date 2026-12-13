@@ -71,9 +71,9 @@ section.sec{padding:clamp(72px,10vw,128px) 0}
 .btn:hover{background:var(--ink);color:#fff}
 .btn.v{background:var(--violet);border-color:var(--violet);color:#fff}.btn.v:hover{background:var(--ink);border-color:var(--ink)}
 
-.f3d{position:relative;height:clamp(360px,40vw,520px);perspective:1500px;overflow:hidden;margin:0 calc(50% - 50vw)}
+.f3d{position:relative;height:clamp(300px,min(40vw,100svh - 330px),520px);perspective:1500px;overflow:hidden;margin:0 calc(50% - 50vw)}
 .f3d-stage{position:absolute;inset:0;transform-style:preserve-3d}
-.card3{--tx:0px;--tz:0px;--ry:0deg;--sc:1;--op:1;--z:1;position:absolute;left:50%;top:50%;width:clamp(420px,38vw,590px);aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#ddd;z-index:var(--z);opacity:var(--op);
+.card3{--tx:0px;--tz:0px;--ry:0deg;--sc:1;--op:1;--z:1;position:absolute;left:50%;top:50%;width:min(clamp(420px,38vw,590px),(100svh - 350px)*1.6);aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#ddd;z-index:var(--z);opacity:var(--op);
  transform:translate(-50%,-50%) translateX(var(--tx)) translateZ(var(--tz)) rotateY(var(--ry)) scale(var(--sc));transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s,box-shadow .6s;box-shadow:0 18px 40px rgba(28,22,40,.14)}
 .card3 img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card3::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(17,16,20,.62) 100%);pointer-events:none}
@@ -118,6 +118,7 @@ section.sec{padding:clamp(72px,10vw,128px) 0}
 .cat small{font-size:13px;opacity:.8}
 .cat b{display:block;font-size:clamp(24px,2.4vw,32px);font-weight:500;letter-spacing:-.03em;margin-top:2px}
 .cat p{margin:6px 0 0;font-size:15px;opacity:.85;word-break:keep-all}
+@media(min-width:801px){.cat{max-height:calc(100svh - 290px)}}
 @media(max-width:800px){.cats{grid-template-columns:1fr}.cat{aspect-ratio:16/11}}
 .cv-head{display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px;margin-bottom:28px}
 .cv-head small{display:block;font-size:13px;color:var(--sub)}.cv-head b{font-size:26px;font-weight:500;letter-spacing:-.03em}
@@ -312,6 +313,13 @@ const open=k=>{const [kick,title,list]=P[k];$('cv-kicker').textContent=kick;$('c
 document.querySelectorAll('.cat[data-cat]').forEach(b=>b.onclick=()=>open(b.dataset.cat));
 $('cat-back').onclick=()=>{view.hidden=true;home.hidden=false;sec.scrollIntoView({behavior:'smooth'})};
 }
+
+
+/* Work · 다른 작품 더 보기: 섹션 내용을 헤더 아래 화면 가운데에 맞춤 (위아래 여백 동일) */
+const fitTo=(id,smooth=true)=>{const w=document.querySelector('#'+id+' > .wrap');if(!w)return;const hh=$('hd').offsetHeight||72,r=w.getBoundingClientRect(),av=innerHeight-hh,gap=Math.max(24,(av-r.height)/2);
+ scrollTo({top:scrollY+r.top-hh-gap,behavior:smooth&&!reduce?'smooth':'auto'})};
+document.querySelectorAll('a[href="#featured-projects"],a[href="#portfolio"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);history.replaceState(null,'','#'+id);fitTo(id)}));
+if(location.hash=='#featured-projects'||location.hash=='#portfolio')addEventListener('load',()=>setTimeout(()=>fitTo(location.hash.slice(1),false),60));
 
 /* 첫 화면을 지나면 상단 메뉴를 밝은 막대로 */
 {const hd=$('hd'),onS=()=>hd.classList.toggle('solid',scrollY>stage.clientHeight-80);addEventListener('scroll',onS,{passive:true});onS()}
