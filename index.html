@@ -150,8 +150,17 @@ footer{background:#111014;color:#8f899c;font-size:13px;padding:24px 0 36px;borde
 .pan h1.out{opacity:0}
 #outro{position:absolute;inset:0;z-index:4;background:#111014;color:#fff;display:grid;place-items:center;padding:0 6vw;text-align:center;opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
 #outro.on{opacity:1;visibility:visible;transition:opacity .8s}
-#outro h1{margin:0;font-family:var(--hf);font-weight:var(--hw);letter-spacing:var(--hl);line-height:1.12;font-size:clamp(40px,8.4vw,132px);word-break:keep-all;transition:opacity .9s}
-#outro h1.out{opacity:0}
+#outro h1{margin:0;font-family:var(--hf);font-weight:var(--hw);letter-spacing:var(--hl);line-height:1.12;font-size:clamp(40px,8.4vw,132px);word-break:keep-all}
+#outro h1.out{opacity:0;transition:opacity .54s}
+#outro .ln{display:block;white-space:nowrap}
+#outro .ch{position:relative;visibility:hidden}
+#outro .ch.t{visibility:visible}
+/* 타이핑 커서: 글자 자리를 밀지 않도록 글자에 겹쳐 그린다 */
+#outro .ch.cl::before,#outro .ch.cr::after{content:'';visibility:visible;position:absolute;top:.1em;height:.95em;width:.055em;min-width:2px;background:currentColor}
+#outro .ch.cl::before{left:-.05em}
+#outro .ch.cr::after{right:-.13em}
+#outro h1.blink .ch::before,#outro h1.blink .ch::after{animation:caret .42s step-end infinite}
+@keyframes caret{50%{opacity:0}}
 .stage.done .pan:last-child h1,.stage.done .pan:last-child small{opacity:0}
 #stay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2vw,26px);opacity:0;transform:scale(.96);transition:opacity 1s .5s,transform 1s .5s;pointer-events:none}
 .stage.done #stay{opacity:1;transform:none}
@@ -175,7 +184,7 @@ footer{background:#111014;color:#8f899c;font-size:13px;padding:24px 0 36px;borde
     <svg id="rig" aria-hidden="true"><line id="rope"/></svg>
     <div class="obj" id="obj" aria-hidden="true"><div class="sc"><div class="box" id="box"></div></div><div class="ring"></div></div>
   </div>
-  <div id="outro"><h1 class="out">지금부터,</h1></div>
+  <div id="outro"><h1 class="out" aria-label="지금부터, 당신의 시간입니다"></h1></div>
   <div id="stay" aria-label="이 페이지에 머문 시간"><div class="bar"><div class="in"></div></div><span class="lbl">TIME SPENT HERE</span></div>
   <div class="mark" id="mark">LEE MI YOUNG.</div>
   <div class="hd" id="hd"><a class="logo" href="#hero">LEE MI YOUNG<span>.</span></a><nav><a href="#about">About</a><a href="#featured-projects">Work</a><a href="#contact">Contact</a></nav></div>
@@ -271,15 +280,22 @@ const tick=now=>{let el=(now-t0)/1000;
  while(idx<steps.length&&el>=steps[idx].d){const s=steps[idx];idx++;el-=s.d;t0+=s.d*1000;s.f(1)}
  if(idx<steps.length){steps[idx].f(el/steps[idx].d);raf=requestAnimationFrame(tick)}else outro()};
 
-/* 마지막: "지금부터," 사라짐 → "당신의 시간입니다" 나왔다 사라짐 → 타이머 */
+/* 마지막: 커서가 깜빡임 → "지금부터, / 당신의 시간입니다"를 한 글자씩 타이핑 → 사라짐 → 타이머 (총 4.08초) */
 let outT=[];const clearOut=()=>{outT.forEach(clearTimeout);outT=[]};
 const oh=document.querySelector('#outro h1');
+oh.innerHTML=['지금부터,','당신의 시간입니다'].map(l=>`<span class="ln" aria-hidden="true">${[...l].map(c=>`<span class="ch">${c}</span>`).join('')}</span>`).join('');
+const chs=[...oh.querySelectorAll('.ch')],line1=oh.querySelector('.ln').children.length;
+/* n글자까지 보이고 커서는 그 뒤에 (0이면 첫 글자 앞) */
+const type=n=>chs.forEach((c,i)=>{c.classList.toggle('t',i<n);c.classList.toggle('cl',n==0&&i==0);c.classList.toggle('cr',i==n-1)});
 const outro=()=>{idx=steps.length;$('rig').style.display='none';$('obj').style.display='none';$('mark').style.color='#fff';$('outro').classList.add('on');
- outT.push(setTimeout(()=>oh.classList.remove('out'),1000));
- outT.push(setTimeout(()=>oh.classList.add('out'),2900));
- outT.push(setTimeout(()=>{oh.textContent='당신의 시간입니다';oh.classList.remove('out')},3900));
- outT.push(setTimeout(()=>oh.classList.add('out'),5900));
- outT.push(setTimeout(finish,6800))};
+ const at=(ms,f)=>outT.push(setTimeout(f,ms)),KEY=90,T1=1200,T2=T1+line1*KEY+240,END=T2+(chs.length-line1-1)*KEY;
+ type(0);oh.classList.add('blink');
+ at(300,()=>oh.classList.remove('out'));
+ at(T1,()=>oh.classList.remove('blink'));
+ chs.forEach((_,i)=>at(i<line1?T1+i*KEY:T2+(i-line1)*KEY,()=>type(i+1)));
+ at(END+KEY,()=>oh.classList.add('blink'));
+ at(3540,()=>oh.classList.add('out'));
+ at(4080,finish)};
 
 /* 멈춘 화면: 검은 화면 + 타이머 + 메뉴 + 스크롤 안내 */
 const finish=()=>{cancelAnimationFrame(raf);clearOut();idx=steps.length;$('outro').classList.add('on');oh.classList.add('out');
@@ -287,7 +303,7 @@ const finish=()=>{cancelAnimationFrame(raf);clearOut();idx=steps.length;$('outro
  $('mark').style.display='none';$('hd').classList.add('on');$('cue').classList.add('on');
  $('skip').hidden=true;$('replay').hidden=false;stage.classList.add('done');window.stayT0=performance.now()};
 
-const start=()=>{cancelAnimationFrame(raf);clearOut();$('outro').classList.remove('on');oh.textContent='지금부터,';oh.classList.add('out');setGeo();
+const start=()=>{cancelAnimationFrame(raf);clearOut();$('outro').classList.remove('on');type(0);oh.classList.add('out');setGeo();
  $('rig').style.display='';$('obj').style.display='';$('mark').style.display='';
  pans.forEach((p,i)=>p.style.clipPath=i?'inset(0 100% 0 0)':'');$('rig').classList.toggle('light',W1[0][2]=='#ffffff');$('mark').style.color=W1[0][2];
  $('hd').classList.remove('on');$('cue').classList.remove('on');$('skip').hidden=false;$('replay').hidden=true;
