@@ -3,8 +3,12 @@
 <title>한입 포트폴리오</title>
 <meta name="claude:search" content="한식 디저트 브랜드 ‘한입’의 로고, 색, 손잡이 팔각 상자, 명함, 포스터와 영상을 소개하는 반응형 스크롤 포트폴리오 페이지입니다. 첫 화면에서 팔각 소반이 한 칸씩 돌며 여덟 가지 다과가 하나씩 올라오고, 스크롤하면 메뉴의 여덟 꽃잎이 한 장씩 물듭니다. 여덟 가지 재료에서 조청, 다과, 팔각 상자로 이어지는 이야기를 스크롤하며 봅니다. 짙은 솔잎색과 한지색에 금귤빛을 더한 우아한 한국적 분위기입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="preload" as="image" href="assets/img/hanip-web/soban_mo.webp" media="(max-width:759px)" fetchpriority="high"><link rel="preload" as="image" href="assets/img/hanip-web/soban_pc.webp" media="(min-width:760px)" fetchpriority="high">
+<link rel="preload" as="script" href="assets/js/hanip/soban.js?v=4">
 <style>
 :root{color-scheme:light;--g:#243830;--h:#F1EFE3;--b:#DAD7CE;--y:#5d5f59;--a:#DE9B5C;--d:#1B2C25;--s:"Gowun Batang",AppleMyungjo,Batang,serif}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -86,6 +90,7 @@ nav{transition:background .4s,box-shadow .4s}nav:not(.on){background:transparent
 .ctl{position:absolute;left:50%;top:var(--cy,86%);translate:-50% -50%;display:flex;align-items:center;gap:4px}.ctl button{width:48px;height:48px;display:grid;place-items:center;opacity:.8}.ctl button:hover{opacity:1}.ctl button svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.5}#petals{width:clamp(110px,15vh,140px)}#petals g{cursor:pointer;outline-offset:-2px}.hit{fill:transparent}.pe{fill:transparent;stroke:var(--h);stroke-width:2.6;transition:fill .5s,stroke .5s}#petals g:hover .pe{fill:#F1EFE340}#petals .on .pe{fill:var(--a)!important;stroke:var(--a)}
 @media(max-width:760px){.sob{height:max(620px,min(100svh,860px));min-height:0}.sob h1{top:88px;font-size:25px}.nm{top:84px}#dn{font-size:54px}#dt{font-size:15px;line-height:1.75;height:14.5em;margin-top:.3em}.nm{gap:12px}.ctl{gap:0}.ctl button{width:44px}#petals{width:104px}}
 
+#poster{position:absolute;left:50%;top:var(--cy);width:calc(var(--r)*2.8);max-width:none;transform:translate(-50%,-63.636%);pointer-events:none;transition:opacity .35s}#poster.off{opacity:0}
 /* 마무리: 비워진 소반 */
 .fin{background:var(--g);color:var(--h);--p:1}.fst{position:relative;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(55% 60% at 40% 56%,#48604f 0,#304a3d 48%,var(--g) 100%)}.mv .pin2{height:340vh}.mv .fst{position:sticky;top:0}
 #fscene{position:absolute;inset:0;width:100%;height:100%}#fem{position:absolute;left:var(--cx);top:var(--ccy);width:calc(var(--rad)*.42);translate:-50% -50%}#fem *{fill:var(--h);stroke:var(--h);stroke-width:2.6}#fem circle{fill:none}#fem path:first-child{fill:var(--a);stroke:var(--a)}
@@ -150,10 +155,11 @@ nav{padding-left:88px}.mybk.mybk{top:15px!important;left:28px;width:42px;height:
  .fst{height:calc(100svh/.75);min-height:800px}.mv .pin2{height:calc(340vh/.75)}.fx{right:var(--in)}}
 </style></head><body>
 <nav id="nav"><a class="lg" href="#top" aria-label="한입, 처음으로" data-g="lh H"></a><div class="nl" id="nl"><a href="#story">이야기</a><a href="#logo">로고</a><a href="#dagwa">다과</a><a href="#design">디자인</a><a href="#film">영상</a><a class="mo" href="#contact">연락처</a></div><span class="ga"><span id="gauge"></span><span id="where">첫 화면</span></span><button id="mb" aria-expanded="false" aria-controls="nl" aria-label="메뉴 열기"><i></i><i></i></button></nav>
-<header class="sob" id="top" data-n="첫 화면"><div id="soban" role="region" aria-label="팔각 소반 위의 여덟 가지 다과"><canvas id="scene" aria-hidden="true"></canvas><img id="still" alt=""></div>
+<header class="sob" id="top" data-n="첫 화면"><div id="soban" role="region" aria-label="팔각 소반 위의 여덟 가지 다과"><picture><source media="(max-width:759px)" srcset="assets/img/hanip-web/soban_mo.webp"><img id="poster" src="assets/img/hanip-web/soban_pc.webp" alt="" fetchpriority="high"></picture><canvas id="scene" aria-hidden="true"></canvas><img id="still" alt=""></div>
 <h1>한 입에 담은<br>우리 다과</h1>
-<div class="nm"><p id="dn" class="s" role="img"></p><p id="dt"></p></div>
+<div class="nm"><p id="dn" class="s" role="img" aria-label="개성주악"><span style="--k:0">개</span><span style="--k:1">성</span><span style="--k:2">주</span><span style="--k:3">악</span></p><p id="dt" class="go">찹쌀 반죽을 튀겨 조청에 담근, 잣 한 알의 단맛</p></div>
 <div class="ctl"><button id="prev" aria-label="이전 다과"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg></button><svg id="petals" viewBox="-118 -118 236 236" role="group" aria-label="다과 고르기"></svg><button id="next" aria-label="다음 다과"><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20"/></svg></button></div></header>
+<script>{const h=document.getElementById('soban'),f=()=>{const W=h.clientWidth,H=h.clientHeight,m=W<760,d=innerWidth>=1200,cy=m?H-120:d?H*.8:H-Math.max(96,H*.13),rad=m?Math.min(W*.74,cy-H*.47):Math.min(cy-H*(d?.2:.235),W*.42,d?590:1/0);h.parentNode.style.setProperty('--cy',cy+'px');h.style.setProperty('--r',rad+'px')};f();addEventListener('resize',f)}</script>
 <main>
 <section class="band ha" data-n="개요"><div class="w"><div class="o1"><h2 class="rv">한식 디저트 브랜드 한입을<br>기획하고 디자인했습니다</h2><p class="rv" style="--w:.1s">명절에나 만나던 다과를 평소에도 가볍게 즐기도록, 이름을 짓는 일부터 로고, 패키지, 영상까지 한 흐름으로 만든 개인 프로젝트입니다.</p></div>
 <div class="o2"><div class="rv"><h3>기획</h3><ul><li>브랜드 이름과 이야기</li><li>대상 고객과 방향</li><li>여덟 가지 다과 구성</li></ul></div><div class="rv" style="--w:.1s"><h3>디자인</h3><ul><li>로고, 색, 글꼴</li><li>손잡이 팔각 상자, 명함</li><li>포스터, SNS 카드</li></ul></div><div class="rv" style="--w:.2s"><h3>영상</h3><ul><li>브랜드 영상</li><li>세로 숏폼 표지</li></ul></div></div>
@@ -174,12 +180,12 @@ nav{padding-left:88px}.mybk.mybk{top:15px!important;left:28px;width:42px;height:
 <div class="two"><div class="rv"><div class="bx"><img src="assets/img/hanip-web/card.webp" width="1536" height="1024" alt="한지색과 솔잎색 한입 명함 두 장" loading="lazy"></div><p class="cp"><b>명함</b>한지색 면과 솔잎색 면</p></div><div class="rv" style="--w:.12s"><div class="bx"><img src="assets/img/hanip-web/card2.webp" alt="명함의 종이 질감과 로고를 가까이에서 본 모습" loading="lazy" style="height:100%;object-fit:cover;object-position:50% 100%"></div><p class="cp"><b>명함 확대</b>종이 질감과 로고</p></div></div>
 <div class="rv"><div class="sn" id="sn"></div><p class="cp"><b>SNS 카드</b>정사각 피드</p></div>
 <div class="rv"><div class="po" id="po"></div><p class="cp"><b>포스터</b>주악 편, 로고 편, 꽃떡 편</p></div></div></section>
-<section class="band dd" id="film" data-n="영상"><div class="w"><div class="rv"><h2>천천히, 한 입</h2><p class="l">화면에 들어오면 재생되고, 지나가면 멈춥니다.</p></div><div class="fi rv"><video id="vid" src="assets/img/hanip-web/film.mp4" poster="assets/img/hanip-web/film.jpg" muted loop playsinline controls preload="metadata" aria-label="다과와 상자, 명함을 지나 로고로 끝나는 16초 영상"></video></div>
+<section class="band dd" id="film" data-n="영상"><div class="w"><div class="rv"><h2>천천히, 한 입</h2><p class="l">화면에 들어오면 재생되고, 지나가면 멈춥니다.</p></div><div class="fi rv"><video id="vid" src="assets/img/hanip-web/film.mp4" data-poster="assets/img/hanip-web/film.jpg" muted loop playsinline controls preload="none" aria-label="다과와 상자, 명함을 지나 로고로 끝나는 16초 영상"></video></div>
 <div class="sh"><div class="rv"><h2>세로로 보는<br>짧은 다과</h2><p class="l">다과 하나에 한 편씩, 휴대폰 화면에 맞춘 숏폼의 표지입니다.</p></div><div class="v rv"><img src="assets/img/hanip-web/dasik.webp" alt="" loading="lazy" style="object-position:47% 60%"><p class="s" style="color:var(--g);top:19%">다식 찍는 소리</p></div><div class="v rv" style="--w:.1s"><img src="assets/img/hanip-web/gotgam.webp" alt="" loading="lazy" style="object-position:47% 60%"><p class="s" style="color:var(--g);top:19%">곶감 속 호두</p></div><div class="v rv" style="--w:.2s"><img src="assets/img/hanip-web/yanggaeng.webp" alt="" loading="lazy" style="object-position:47% 60%"><p class="s" style="color:var(--g);top:19%">양갱 자르기</p></div></div></div></section>
 <section class="fin" id="end" data-n="마무리"><div class="pin2"><div class="fst"><canvas id="fscene" role="img" aria-label="다과를 모두 비우고 개성주악 한 알만 남은 팔각 소반"></canvas><svg id="fem" viewBox="-118 -118 236 236" aria-hidden="true"></svg><img class="fno" src="assets/img/hanip-web/s_juak.webp" alt="" loading="lazy"><button id="bite" aria-label="마지막 한 알을 누르면 소반이 다시 가득 찹니다"><span>여기를 눌러 보세요</span></button><div class="fx"><h2>마지막 한 입<span class="eun">은<b>,</b></span><br>당신께</h2><p class="q1">남은 한 알을 누르면<br>소반이 다시 차오릅니다.</p><p class="q2" aria-live="polite">소반이 다시<br>가득 찼습니다.</p></div></div></div>
 <div class="fb" id="contact"><p class="s">끝까지 봐 주셔서 고맙습니다.</p><div class="pf"><span><b>이름</b>홍길동</span><span><b>메일</b>hello@example.com</span><span><b>전화</b>010-0000-0000</span></div></div></section>
 </main><div id="toast" role="status"></div>
-<script src="assets/js/hanip/soban.js?v=3"></script><script src="assets/js/hanip/el.js"></script><script src="assets/js/hanip/lib.js"></script><script>
+<script src="assets/js/hanip/el.js"></script><script src="assets/js/hanip/lib.js"></script><script>
 {
 const $=i=>document.getElementById(i),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,C={G,H};
 document.documentElement.classList.add('js');
@@ -201,6 +207,10 @@ $('sn').innerHTML=[['','<img src="assets/img/hanip-web/juak.webp" alt="개성주
 $('po').innerHTML=`<div class="p1"><img src="assets/img/hanip-web/juak.webp" alt="" loading="lazy"><h3>조청 한 겹<br>주악 한 알</h3>${lh(G,'width:29%;left:8%;bottom:5%')}</div><div class="ha">${ls(G,'width:138%;max-width:none;left:-54%;bottom:-30%',2)}<h3>팔도의 맛을<br>한 입에</h3>${lh(G,'width:29%;left:8%;top:6%')}</div><div style="background:${A}"><img src="assets/img/hanip-web/s_tteok.webp" alt="" loading="lazy" style="inset:auto auto 6% 9%;width:82%;height:auto;border-radius:50%;box-shadow:0 18px 34px #5a2f0d66"><h3>봄빛으로<br>빚은 떡</h3>${sv('-112 -112 525 224',LH(G,H),'width:29%;left:8%;top:6%')}</div>`;
 // 영상
 const vid=$('vid');
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){vid.poster=vid.dataset.poster;o.disconnect()}},{rootMargin:'1500px'}).observe(vid);
+// 정지 이미지를 먼저 그린 다음 3D 소반을 준비한다
+const load3=()=>requestAnimationFrame(()=>setTimeout(()=>{const c=document.createElement('script');c.src='assets/js/hanip/soban.js?v=4';document.body.append(c)}));
+Promise.race([$('poster').decode().catch(()=>{}),new Promise(z=>setTimeout(z,1500))]).then(load3);
 const seeV=new IntersectionObserver(([e])=>{e.isIntersecting&&!reduce?vid.play().catch(()=>{}):vid.pause()},{threshold:.45});seeV.observe(vid);
 // 나타나는 효과: 다시 지나가면 다시 나타난다
 const seeR=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');else if(e.boundingClientRect.top>innerHeight)e.target.classList.remove('in')}),{threshold:.08});document.querySelectorAll('.rv,.mg figure').forEach(e=>seeR.observe(e));
