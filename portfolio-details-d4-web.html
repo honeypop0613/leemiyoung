@@ -137,6 +137,17 @@ dl.o3{display:flex;flex-wrap:wrap;gap:12px 56px;border:0;margin-top:60px}.o3 div
 /* 포트폴리오로 돌아가는 버튼: 첫 화면 제목을 가리지 않게 상단 메뉴 안에 둔다 */
 nav{padding-left:88px}.mybk.mybk{top:15px!important;left:28px;width:42px;height:42px;background:#F1EFE31f;border-color:#F1EFE34d;color:var(--h);box-shadow:none}.mybk.mybk:hover,.mybk.mybk:focus-visible{background:var(--a);color:var(--g)}
 @media(max-width:760px){nav{padding-left:66px}.mybk.mybk{left:14px;width:40px;height:40px}}@media(max-width:359px){nav .lg{width:84px}}
+/* 데스크톱: 매직샵·연동이 페이지와 같은 75% 배율, 내용은 가운데 1180px 안에 (배경색만 화면 끝까지) */
+@media(min-width:1200px){html{zoom:.75;--in:calc(50% - 590px)}.w{max-width:1180px}
+ nav{padding-left:92px}.mybk.mybk{top:12px!important;left:28px;width:48px;height:48px}
+ .sob{height:calc(100svh/.75);min-height:800px;max-height:none}.sob h1{left:var(--in);top:150px}.nm{right:var(--in);top:146px}
+ .st{padding:clamp(88px,10vw,150px) var(--in) 0}.st .tx{padding:20px 0 20px 72px}.cr{padding:64px 0 100px;margin-top:80px}
+ .ve{max-width:1180px;margin:0 auto;padding-bottom:130px}
+ .ing{padding-inline:var(--in)}.ig{width:580px;margin-left:0}
+ .mv{height:calc(400vh/.75)}.mv .stg{height:calc(100svh/.75);--f:calc(50% - min(29vw,41svh,335px))}.mv .c1 h2{right:var(--in)}.mv .c1 p{left:var(--in)}
+ .mv .s2{inset:auto;left:50%;top:50%;width:1180px;height:min(80%,860px);translate:-50% -46%}.mv .s2 h2{left:56px}
+ .mz{padding-bottom:140px}.mz h2{padding-inline:var(--in)}.mg{max-width:1180px;margin:0 auto}
+ .fst{height:calc(100svh/.75);min-height:800px}.mv .pin2{height:calc(340vh/.75)}.fx{right:var(--in)}}
 </style></head><body>
 <nav id="nav"><a class="lg" href="#top" aria-label="한입, 처음으로" data-g="lh H"></a><div class="nl" id="nl"><a href="#story">이야기</a><a href="#logo">로고</a><a href="#dagwa">다과</a><a href="#design">디자인</a><a href="#film">영상</a><a class="mo" href="#contact">연락처</a></div><span class="ga"><span id="gauge"></span><span id="where">첫 화면</span></span><button id="mb" aria-expanded="false" aria-controls="nl" aria-label="메뉴 열기"><i></i><i></i></button></nav>
 <header class="sob" id="top" data-n="첫 화면"><div id="soban" role="region" aria-label="팔각 소반 위의 여덟 가지 다과"><canvas id="scene" aria-hidden="true"></canvas><img id="still" alt=""></div>
@@ -168,7 +179,7 @@ nav{padding-left:88px}.mybk.mybk{top:15px!important;left:28px;width:42px;height:
 <section class="fin" id="end" data-n="마무리"><div class="pin2"><div class="fst"><canvas id="fscene" role="img" aria-label="다과를 모두 비우고 개성주악 한 알만 남은 팔각 소반"></canvas><svg id="fem" viewBox="-118 -118 236 236" aria-hidden="true"></svg><img class="fno" src="assets/img/hanip-web/s_juak.webp" alt="" loading="lazy"><button id="bite" aria-label="마지막 한 알을 누르면 소반이 다시 가득 찹니다"><span>여기를 눌러 보세요</span></button><div class="fx"><h2>마지막 한 입<span class="eun">은<b>,</b></span><br>당신께</h2><p class="q1">남은 한 알을 누르면<br>소반이 다시 차오릅니다.</p><p class="q2" aria-live="polite">소반이 다시<br>가득 찼습니다.</p></div></div></div>
 <div class="fb" id="contact"><p class="s">끝까지 봐 주셔서 고맙습니다.</p><div class="pf"><span><b>이름</b>홍길동</span><span><b>메일</b>hello@example.com</span><span><b>전화</b>010-0000-0000</span></div></div></section>
 </main><div id="toast" role="status"></div>
-<script src="assets/js/hanip/soban.js"></script><script src="assets/js/hanip/el.js"></script><script src="assets/js/hanip/lib.js"></script><script>
+<script src="assets/js/hanip/soban.js?v=2"></script><script src="assets/js/hanip/el.js"></script><script src="assets/js/hanip/lib.js"></script><script>
 {
 const $=i=>document.getElementById(i),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,C={G,H};
 document.documentElement.classList.add('js');
