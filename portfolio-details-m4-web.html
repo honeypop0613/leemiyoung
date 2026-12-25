@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>나의 두 번째 시작</title>
-<meta name="claude:search" content="센텀직업전문학교 AI 홍보영상의 기획과 제작 과정을 보여주는 반응형 스크롤 포트폴리오 페이지입니다. 34초 영상을 재생하고 13개 컷을 눌러 원하는 장면으로 이동할 수 있으며, 스크롤하면 여덟 장면이 밤에서 맑은 하늘로 이어집니다. 자막 수정 과정, 이미지를 영상으로 만든 프롬프트, 색과 의상 설계도 볼 수 있습니다.">
+<meta name="claude:search" content="센텀직업전문학교 AI 홍보영상의 기획과 제작 과정을 보여주는 반응형 스크롤 포트폴리오 페이지입니다. 34초 영상을 재생하고 13개 컷을 눌러 원하는 장면으로 이동할 수 있으며, 스크롤하면 스탠드 불빛에서 시작한 빛의 선이 해가 될 때까지 여덟 장면이 문처럼 열립니다. 자막 수정 과정, 이미지를 영상으로 만든 프롬프트, 색과 의상 설계도 볼 수 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -30,12 +30,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .plan{background:var(--k)}.pl{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,7vw,100px);align-items:start}
 dl div{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:20px 0;border-top:1px solid #17212a55}dl div:last-child{border-bottom:1px solid #17212a55}dt{font-weight:700}
 
-.story{background:#14202b;color:#fff}.story li{padding:0 var(--g)}.story li .in{width:100%}.story li img{width:100%;aspect-ratio:2.364;object-fit:cover}
-.cp{padding:34px 0 60px;display:grid;grid-template-columns:1.35fr 1fr;gap:18px 60px;align-items:start}.cp .pen{font-size:clamp(38px,4.4vw,62px);line-height:1.1;text-wrap:balance}
-.mv .story{height:calc(8*85vh/var(--z))}.mv .story ol{position:sticky;top:0;height:calc(100svh/var(--z));overflow:hidden;background:var(--sb,#14202b);color:var(--sc,#fff);transition:background .8s,color .5s}
-.mv .story li{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}.mv .story li.on{opacity:1;visibility:visible}
-.mv .story li img{max-height:calc(62svh/var(--z))}.mv .cp{padding-bottom:0;min-height:176px}
-.pg{display:none}.mv .pg{display:flex;position:absolute;left:0;right:0;bottom:0;height:5px;z-index:2}.pg i{flex:1;background:currentColor;opacity:.16;transition:opacity .5s}.pg i.on{opacity:.8}
+.story{background:#14202b;color:#fff}.story li{padding:56px var(--g);background:var(--b);color:var(--c)}.story li .in{width:100%}.story li img{width:100%;aspect-ratio:2.364;object-fit:cover}
+.cp{padding:34px 0 0;display:grid;grid-template-columns:1.35fr 1fr;gap:18px 60px;align-items:start}.cp .pen{font-size:clamp(38px,4.4vw,62px);line-height:1.1;text-wrap:balance}
+#pl{display:none}
+.mv .story{height:calc(8*95vh/var(--z))}.mv .story ol{position:sticky;top:0;height:calc(100svh/var(--z));overflow:hidden;background:#14202b}
+.mv .story li{position:absolute;inset:0;padding-block:0 11vh;display:flex;align-items:center;visibility:hidden}.mv .story li.on{visibility:visible}
+.mv .story li img{max-height:calc(56svh/var(--z))}.mv .cp{min-height:150px}
+.mv .story #pl{display:block;padding:0;background:none;pointer-events:none;visibility:visible}#pen{display:block;width:100%;height:100%}
 
 .scr{background:#fff}.ln{display:grid;grid-template-columns:150px 1fr 1.25fr;gap:16px 50px;padding:40px 0;border-top:1px solid #17212a2e;align-items:start}.ls{margin-top:56px;border-bottom:1px solid #17212a2e}
 .ln ul{display:grid;gap:9px}.ln s{color:#5d6870;text-decoration-color:#17212a80}.ln .pen{font-size:clamp(33px,3.6vw,50px);color:var(--b)}.ln .why{font-size:16px;margin-top:10px;max-width:27em}
@@ -51,9 +52,9 @@ details{margin-top:20px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .end{background:#dce8f2;padding:clamp(70px,8vw,130px) var(--g);text-align:center}.end img{width:100%;aspect-ratio:16/9;object-fit:cover}.end p{margin-top:28px}
 @media(max-width:820px){body{font-size:16px}.hero{padding-block:48px}.ht{position:static;padding:28px 0 0;background:none;flex-wrap:wrap}.ht p{font-size:16px}
 .cut{overflow-x:auto;scroll-snap-type:x proximity}.cut button{flex:0 0 112px;height:64px;scroll-snap-align:start}
-.pl,.cp,.ln,.ca,.ca+.ca,.kp{grid-template-columns:minmax(0,1fr)}.ca+.ca video{order:0}.cp{gap:12px;padding-top:26px;align-content:start}.story li img{aspect-ratio:4/3;object-position:73% 0!important}.mv .cp{min-height:210px}.ln{gap:14px;padding:32px 0}
+.pl,.cp,.ln,.ca,.ca+.ca,.kp{grid-template-columns:minmax(0,1fr)}.ca+.ca video{order:0}.cp{gap:12px;padding-top:26px;align-content:start}.story li img{aspect-ratio:4/3;object-position:73% 0!important}.mv .cp{min-height:190px}.ln{gap:14px;padding:32px 0}
 dl div{grid-template-columns:76px 1fr}.wr h3{font-size:16px}.wr p{font-size:14px;line-height:1.55}.pal{height:auto;display:grid;grid-template-columns:repeat(3,1fr)}.pal div{height:130px;padding:14px}}
-@media(max-width:480px){.kp ul{grid-template-columns:1fr}.hero .in>img{aspect-ratio:4/5;object-position:64% 0}.story li img{aspect-ratio:4/5;object-position:var(--o)!important}.mv .story li img{max-height:56svh}.end img{aspect-ratio:4/3}}
+@media(max-width:480px){.kp ul{grid-template-columns:1fr}.hero .in>img{aspect-ratio:4/5;object-position:64% 0}.story li img{aspect-ratio:4/5;object-position:var(--o)!important}.mv .story li img{max-height:50svh}.end img{aspect-ratio:4/3}}
 /* 데스크톱: 한입 페이지와 같은 75% 배율, 내용은 가운데 1180px (배경색만 화면 끝까지) */
 @media(min-width:1200px){:root{zoom:.75;--z:.75}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -82,7 +83,7 @@ dl div{grid-template-columns:76px 1fr}.wr h3{font-size:16px}.wr p{font-size:14px
 <details><summary>프롬프트 일부 보기</summary><p>앞으로 이동하는 중간에도 잠시 멈춰 셔터를 한 번 누르고, 다시 한두 걸음 가까이 다가간 뒤 카메라 렌즈의 포커스 링을 미세하게 조절한다.</p><p lang="en">While moving forward, she briefly stops and presses the shutter once.<br>She then takes another one or two steps closer to the product, subtly rotates the lens focus ring to fine-tune the focus.</p></details></div></div>
 <div class="kp"><h3>두 장면 모두 바뀌지 않게 묶어 둔 것</h3><ul><li>얼굴, 헤어스타일, 의상</li><li>강의실과 스튜디오 구조</li><li>손과 손가락 모양</li><li>화면에 없던 사람</li></ul></div></div></section>
 
-<section class="col band"><div class="in"><h2>옷이 세 벌로 바뀌는 동안 화면도 밝아집니다</h2><div class="wr"><figure><img src="assets/img/centum-web/w1.webp" alt="회갈색 니트를 입고 작업하는 여성" loading="lazy"><h3>회갈색 니트</h3><p>고민하고 배우는 시간</p></figure><figure><img src="assets/img/centum-web/w2.webp" alt="베이지 셔츠에 사원증을 건 여성" loading="lazy"><h3>베이지 셔츠와 사원증</h3><p>다시 출근하는 아침</p></figure><figure><img src="assets/img/centum-web/w3.webp" alt="흰 티셔츠를 입고 하늘을 보는 여성의 뒷모습" loading="lazy"><h3>흰 티셔츠</h3><p>하늘 아래, 새로운 시작</p></figure></div><div class="pal" id="pal"></div></div></section>
+<section class="col band"><div class="in"><h2>옷이 세 벌로 바뀌는 동안 화면도 밝아집니다</h2><div class="wr"><figure><img src="assets/img/centum-web/w1b.webp" alt="회갈색 니트를 입고 어두운 방에서 심각한 얼굴로 모니터를 보는 여성" loading="lazy"><h3>회갈색 니트</h3><p>혼자 고민하던 밤</p></figure><figure><img src="assets/img/centum-web/w2.webp" alt="베이지 셔츠에 사원증을 건 여성" loading="lazy"><h3>베이지 셔츠와 사원증</h3><p>다시 출근하는 아침</p></figure><figure><img src="assets/img/centum-web/w3.webp" alt="흰 티셔츠를 입고 하늘을 보는 여성의 뒷모습" loading="lazy"><h3>흰 티셔츠</h3><p>하늘 아래, 새로운 시작</p></figure></div><div class="pal" id="pal"></div></div></section>
 </main>
 <footer class="end"><div class="in"><img src="assets/img/centum-web/last.webp" alt="영상의 마지막 장면. 흐린 건물과 하늘 위에 센텀직업전문학교 로고가 떠 있다" loading="lazy"><p>센텀직업전문학교 AI 홍보영상 · <span class="nb">Designed by Miyoung</span></p></div></footer>
 <script>{
@@ -96,7 +97,7 @@ const S=[['s1b','다시 시작하기엔 조금 늦은 걸까','스탠드 하나�
 ['s6','그리고 어느 날, 기다리던 기회가 찾아왔다.','사원증을 걸고 들어선 로비. 처음으로 아침 햇빛이 들어옵니다.','#dccbb4','#17212a','42% 0'],
 ['s7','출근하는 아침. 나의 두 번째 시작.','혼자 보던 화면 앞에서 동료들 사이로 자리를 옮겼습니다.','#e8e2d9','#17212a','66% 0'],
 ['s8','이제, 당신의 새로운 시작을 준비해보세요.','막혔던 방이 도시와 하늘로 열립니다.','#c7dcee','#17212a','56% 0']];
-$('#sc').innerHTML=S.map(s=>`<li><div class="in"><img src="assets/img/centum-web/${s[0]}.webp" alt="" style="--o:${s[5]};object-position:var(--o)"><div class="cp"><p class="pen">${s[1].replaceAll('. ','.<br>')}</p><p>${s[2].replaceAll('. ','.<br>')}</p></div></div></li>`).join('')+`<div class="pg" aria-hidden="true">${'<i></i>'.repeat(S.length)}</div>`;
+$('#sc').innerHTML=S.map(s=>`<li style="--b:${s[3]};--c:${s[4]}"><div class="in"><img src="assets/img/centum-web/${s[0]}.webp" alt="" style="--o:${s[5]};object-position:var(--o)"><div class="cp"><p class="pen">${s[1].replaceAll('. ','.<br>')}</p><p>${s[2].replaceAll('. ','.<br>')}</p></div></div></li>`).join('')+'<li id="pl" aria-hidden="true"><canvas id="pen"></canvas></li>';
 const C=[0,3.07,5.71,9.98,12.05,14.41,18.59,22.46,24.06,25.23,27.96,29.66,32.1,34.1];
 $('#cut').innerHTML=C.slice(0,-1).map((t,i)=>`<button aria-label="${i+1}번째 컷, ${Math.floor(t)}초부터 재생" style="--d:${(C[i+1]-t).toFixed(2)}"><img src="assets/img/centum-web/t${i?i+1:'1b'}.webp" alt=""><i></i></button>`).join('');
 // 색: [이름, 값, 넓이, 글자색] 영상 화면에서 뽑은 값
@@ -113,9 +114,44 @@ B.forEach((b,i)=>b.onclick=()=>play(C[i]+.05));
 const mark=()=>B.forEach((b,i)=>{const p=(v.currentTime-C[i])/(C[i+1]-C[i]);b.classList.toggle('on',p>=0&&p<1);b.lastChild.style.width=Math.max(0,Math.min(1,p))*100+'%'});
 v.addEventListener('timeupdate',mark);v.addEventListener('seeked',mark);
 $('#go').onclick=()=>{$('#film').scrollIntoView();play(0)};
-if(!calm){document.documentElement.classList.add('mv');const L=$$('#sc li'),P=$$('.pg i'),ol=$('#sc'),st=$('#story');let now=-1,q=0;
- const up=()=>{q=0;const r=st.getBoundingClientRect(),k=Math.max(0,Math.min(S.length-1,Math.floor(-r.top/(r.height-innerHeight)*S.length)));if(k===now)return;now=k;L.forEach((l,i)=>l.classList.toggle('on',i===k));P.forEach((p,i)=>p.classList.toggle('on',i<=k));ol.style.setProperty('--sb',S[k][3]);ol.style.setProperty('--sc',S[k][4])};
- addEventListener('scroll',()=>{q||(q=requestAnimationFrame(up))},{passive:true});addEventListener('resize',up);up();
+if(!calm){document.documentElement.classList.add('mv');const L=$$('#sc li:not(#pl)'),st=$('#story'),N=S.length;
+ // 장면 전환: 가운데에서 문이 열리듯 빛이 벌어지며 다음 장면이 나타난다.
+ // 빛의 선: 스탠드 불빛에서 출발해 바닥을 따라 손글씨처럼 쓰이고, 장면이 바뀔 때마다 고리를 그리며, 마지막에 해가 된다.
+ const cv=$('#pen'),g=cv.getContext('2d'),OPEN=.19;let W=0,H=0,u=0,su=0,raf=0,R=[],M=1400;
+ const ease=x=>x<.5?4*x*x*x:1-(2-2*x)**3/2,mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),rgb=(c,a)=>`rgba(${c.map(Math.round)},${a})`;
+ // 바탕이 되는 길: 아래쪽을 지나 오른쪽 여백을 타고 올라간다
+ const plan=()=>{const m=W<700?13:Math.max(26,Math.min(96,(W-L[0].firstChild.getBoundingClientRect().width)/4)),y=H*(W<700?.94:.915),x=W-m,q=Math.min(W*.2,H*.26),top=H*(W<700?.055:.15);
+  const A=x-q+30,B=Math.PI/2*q,E=y-q-top,T=A+B+E,at=d=>{if(d<A)return[d-30,y,1,0];if(d<A+B){const a=(d-A)/q;return[x-q+Math.sin(a)*q,y-q+Math.cos(a)*q,Math.cos(a),-Math.sin(a)]}return[x,y-q-(d-A-B),0,-1]};
+  const r0=W<700?9:Math.min(30,H*.034);R=[];
+  for(let i=0;i<=M;i++){const v=i/M*N,k=Math.round(v),w=Math.max(0,Math.min(1,(v-k+OPEN)/OPEN/2)),[px,py,dx,dy]=at(v/N*T),nx=dy,ny=-dx,a=2*Math.PI*ease(w),r=k>0&&k<N?r0:0,wv=Math.sin(v*5.3)*r0*.16*Math.min(1,v)*Math.min(1,(N-v)*2),up=(1-Math.cos(a))*r+wv,go=Math.sin(a)*r*1.5;
+   R.push([px+dx*go+nx*up,py+dy*go+ny*up])}};
+ const size=()=>{const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.75);W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);plan()};
+ const read=()=>{const b=st.getBoundingClientRect();u=Math.max(0,Math.min(1,-b.top/(b.height-innerHeight)))*N};
+ // 지금 열리는 문: [다음 장면 번호, 열린 정도]
+ const door=()=>{const k=Math.round(su);if(k<1||k>=N)return[0,0];const t=(su-k+OPEN)/OPEN/2;return t<=0||t>=1?[0,0]:[k,ease(t)]};
+ const lay=()=>{const [k,t]=door(),now=k?k-1:Math.min(N-1,Math.round(su-.5));L.forEach((l,i)=>{const next=k>0&&i===k;l.classList.toggle('on',i===now||next);l.style.clipPath=next?`inset(0 ${(50-t*50).toFixed(3)}%)`:'none';l.firstChild.style.transform=next?`scale(${1.05-.05*t})`:'none'});return[k,t]};
+ const LAMP=[255,205,120],SUN=[240,138,28];
+ const dust=Array.from({length:26},(_,i)=>({s:i*.618%1,v:.14+i*.377%1*.2,a:(i*.271%1-.5)*2,r:.8+i*.53%1*1.6}));
+ const draw=ms=>{const T=ms/1000;su+=(u-su)*.14;if(Math.abs(u-su)<.0004)su=u;const [k,t]=lay(),f=su/N,day=Math.max(0,Math.min(1,(su-4.6)/1.2)),col=mix(LAMP,SUN,day),z=W<700?.62:1;g.clearRect(0,0,W,H);
+  // 문틈의 빛
+  if(k){const a=Math.sin(Math.PI*t)**.6,w=(W<700?60:150)*(.35+.65*a),half=t*W/2,c=mix([255,222,160],[255,255,255],Math.min(1,k/5));
+   for(const e of [-1,1]){const x=W/2+e*half,G=g.createLinearGradient(x,0,x+e*w,0);G.addColorStop(0,rgb(c,.85*a));G.addColorStop(.18,rgb(c,.34*a));G.addColorStop(1,rgb(c,0));g.fillStyle=G;g.fillRect(Math.min(x,x+e*w),0,w,H);g.fillStyle=`rgba(255,255,255,${a})`;g.fillRect(x-1.5,0,3,H)}
+   if(t<.5){g.fillStyle=rgb(c,(1-t*2)*.8);g.fillRect(W/2-half,0,half*2,H)}}
+  // 아직 쓰지 않은 길은 옅게, 지나온 길은 빛으로
+  const n=Math.max(1,f*M),i1=Math.floor(n),h=i1<M?mix(R[i1],R[i1+1],n-i1):R[M];
+  g.lineJoin=g.lineCap='round';const trace=(a,b)=>{g.beginPath();g.moveTo(...R[a]);for(let i=a+1;i<=b;i++)g.lineTo(...R[i])};
+  trace(i1,M);g.strokeStyle=day>.5?'rgba(23,33,42,.16)':'rgba(255,255,255,.17)';g.lineWidth=1.4;g.stroke();
+  trace(0,i1);g.lineTo(...h);for(const [w,a] of [[22,.1],[11,.2],[4.5,1]]){g.strokeStyle=rgb(col,a);g.lineWidth=w*z;g.stroke()}
+  g.strokeStyle='rgba(255,250,235,.95)';g.lineWidth=1.5*z;g.stroke();
+  // 선 끝의 불빛: 스탠드만 한 빛이 해로 커진다
+  const [x,y]=h,rad=(9+15*f**1.6)*z*(1+.04*Math.sin(T*2.4)),glow=rad*(5+f*1.6);
+  let G=g.createRadialGradient(x,y,0,x,y,glow);G.addColorStop(0,rgb(col,.75));G.addColorStop(.3,rgb(col,.28));G.addColorStop(1,rgb(col,0));g.fillStyle=G;g.fillRect(x-glow,y-glow,glow*2,glow*2);
+  if(day){g.strokeStyle=rgb(col,.85*day);g.lineWidth=2.4*z;for(let i=0;i<12;i++){const a=i*Math.PI/6+T*.22,p=rad*1.45,q=rad*(1.45+(.55+.18*Math.sin(T*3+i*2))*day);g.beginPath();g.moveTo(x+Math.cos(a)*p,y+Math.sin(a)*p);g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q);g.stroke()}}
+  G=g.createRadialGradient(x,y,0,x,y,rad);G.addColorStop(0,'#fff');G.addColorStop(.55,'#fff3d2');G.addColorStop(1,rgb(col,1));g.fillStyle=G;g.beginPath();g.arc(x,y,rad,0,7);g.fill();
+  for(const d of dust){const l=(d.s+T*d.v)%1,p=R[Math.max(0,Math.floor(i1-l*M*.09))];g.fillStyle=rgb(mix(col,[255,250,235],.4),(1-l)*.8);g.beginPath();g.arc(p[0]+d.a*16*l*z,p[1]-l*26*z+d.a*8,d.r*z,0,7);g.fill()}
+  raf=requestAnimationFrame(draw)};
+ addEventListener('scroll',read,{passive:true});const rs=new ResizeObserver(()=>{size();read()});rs.observe(cv);size();read();su=u;lay();
+ const near=new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){read();su=u;raf=requestAnimationFrame(draw)}});near.observe(st);
  const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.35});$$('.ca video').forEach(x=>seen.observe(x))}
 else $$('.ca video').forEach(x=>x.controls=true);
 }</script>
