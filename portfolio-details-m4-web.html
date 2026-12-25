@@ -88,7 +88,7 @@ dl div{grid-template-columns:76px 1fr}.wr h3{font-size:16px}.wr p{font-size:14px
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 장면: [사진, 자막, 설명, 배경색, 글자색, 휴대폰에서 보이는 위치]
-const S=[['s1','다시 시작하기엔 조금 늦은 걸까','스탠드 하나만 켠 밤. 모니터의 푸른빛이 얼굴에 닿습니다.','#13212c','#fff','58% 0'],
+const S=[['s1b','다시 시작하기엔 조금 늦은 걸까','스탠드 하나만 켠 밤. 모니터의 푸른빛이 얼굴에 닿습니다.','#13212c','#fff','58% 0'],
 ['s2','하지만 나는 조금 다르다','옆모습만 보이던 주인공이 처음으로 고개를 돌립니다.','#241f1b','#fff','62% 0'],
 ['s3','이미 새로운 시작을 준비하고 있으니까.','방을 나와 학교 문 앞에 섭니다. 여기서부터 화면에 조명이 늘어납니다.','#4a4035','#fff','44% 0'],
 ['s4','처음이라 서툴렀던 것도 하나씩 내 것이 되어가고,','영상 편집 수업. 배우는 시간이 시작됩니다.','#5b5147','#fff','58% 0'],
@@ -98,7 +98,7 @@ const S=[['s1','다시 시작하기엔 조금 늦은 걸까','스탠드 하나�
 ['s8','이제, 당신의 새로운 시작을 준비해보세요.','막혔던 방이 도시와 하늘로 열립니다.','#c7dcee','#17212a','56% 0']];
 $('#sc').innerHTML=S.map(s=>`<li><div class="in"><img src="assets/img/centum-web/${s[0]}.webp" alt="" style="--o:${s[5]};object-position:var(--o)"><div class="cp"><p class="pen">${s[1].replaceAll('. ','.<br>')}</p><p>${s[2].replaceAll('. ','.<br>')}</p></div></div></li>`).join('')+`<div class="pg" aria-hidden="true">${'<i></i>'.repeat(S.length)}</div>`;
 const C=[0,3.07,5.71,9.98,12.05,14.41,18.59,22.46,24.06,25.23,27.96,29.66,32.1,34.1];
-$('#cut').innerHTML=C.slice(0,-1).map((t,i)=>`<button aria-label="${i+1}번째 컷, ${Math.floor(t)}초부터 재생" style="--d:${(C[i+1]-t).toFixed(2)}"><img src="assets/img/centum-web/t${i+1}.webp" alt=""><i></i></button>`).join('');
+$('#cut').innerHTML=C.slice(0,-1).map((t,i)=>`<button aria-label="${i+1}번째 컷, ${Math.floor(t)}초부터 재생" style="--d:${(C[i+1]-t).toFixed(2)}"><img src="assets/img/centum-web/t${i?i+1:'1b'}.webp" alt=""><i></i></button>`).join('');
 // 색: [이름, 값, 넓이, 글자색] 영상 화면에서 뽑은 값
 const PAL=[['밤의 방','#13212c',3,'#fff'],['스탠드 불빛','#fef1da',1,'#17212a'],['학교 복도','#837464',2,'#fff'],['아침 로비','#d4bca1',2,'#17212a'],['하늘','#659dc7',3,'#0d1a24'],['센텀 블루','#0050a0',1.4,'#fff']];
 $('#pal').innerHTML=PAL.map(p=>`<div style="--f:${p[2]};background:${p[1]};color:${p[3]}"><b>${p[0]}</b><span>${p[1]}</span></div>`).join('');
