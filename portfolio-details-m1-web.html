@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .go{display:flex;align-items:center;gap:14px;min-height:60px;padding:0 28px 0 22px;border-radius:99px;background:var(--navy);color:#fff;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}.go:hover{background:#fff;color:var(--navy)}.go svg{width:20px;fill:currentColor}
 .hero .in>img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:36% 50%}
 #air{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.pg path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}.r2{stroke:#ffc33d;stroke-width:9}.r3{stroke:#fff6d8;stroke-width:3}
+
 
 .film{background:#0f2747;color:#fff;padding:clamp(76px,9vw,128px) var(--g)}.film .in,.shop .in{max-width:920px}.cast .in,.make .in{max-width:1000px}
 .film video{width:100%;aspect-ratio:16/9;background:#000}
@@ -34,12 +34,11 @@ dl div{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:20px 0;borde
 
 .story li{padding:40px var(--g) 0;background:var(--b);color:var(--c)}.story li:last-child{padding-bottom:40px}.story li .in{width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,4vw,60px);align-items:center}.story li img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:var(--o) 50%}
 .cp{display:grid;gap:20px}.cp .fat{font-size:clamp(30px,3.5vw,46px);line-height:1.2;text-wrap:balance}
-.pg{display:none}
-.mv .story{height:calc(9*85vh/var(--z))}.mv .story ol{position:sticky;top:0;height:calc(100svh/var(--z));overflow:hidden;background:var(--sb);color:var(--sc);transition:background .8s,color .5s}
-.mv .story li{position:absolute;inset:0 0 70px;padding-block:0;background:none;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}.mv .story li.on{opacity:1;visibility:visible}
+#air2{display:none}
+.mv .story{height:calc(9*85vh/var(--z))}.mv .st{position:sticky;top:0;height:calc(100svh/var(--z));overflow:hidden;background:var(--sb);color:var(--sc);transition:background .8s,color .5s}
+.mv .story ol{position:absolute;inset:0}.mv .story li{position:absolute;inset:0;padding-block:0;background:none;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}.mv .story li.on{opacity:1;visibility:visible}
 .mv .story li img{max-height:calc(60svh/var(--z))}
-.mv .pg{display:block;position:absolute;left:0;bottom:22px;width:100%;height:84px;overflow:visible}
-.pg .r0{stroke:currentColor;stroke-opacity:.22;stroke-width:3}.pg.on{clip-path:inset(-20px calc(var(--p,1)*100%) -20px 0)}.pg .r1{stroke:#a65f12;stroke-opacity:.32;stroke-width:17}
+.mv #air2{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 .cast{background:#ecdfd4}.ch{position:relative;max-width:1000px;margin:44px auto 0}.ch>img{width:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent),linear-gradient(transparent,#000 3%,#000 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent) intersect,linear-gradient(transparent,#000 3%,#000 95%,transparent)}
 .star{position:absolute;left:49%;right:0;top:9%}.star .fat{font-size:clamp(34px,4.6vw,60px);line-height:1.1;margin-bottom:16px;color:var(--navy)}
@@ -80,7 +79,7 @@ dl div{grid-template-columns:76px 1fr}.ch h3{font-size:18px}.ch li{grid-template
 <section class="band plan"><div class="in pl"><div><h2>빵이 맛있다고 <span class="nb">말하는 대신</span> 데니가 길을 나섭니다</h2><p class="lead">매일 정성껏 만든 빵의 진심을, 데니와 빵 친구들이 세상에 대신 전합니다.<br>제품을 앞세우는 광고보다 사장님의 노력과 캐릭터의 작은 모험을 먼저 보여줍니다.<br>아덴블랑의 진심은 눈에 보이는 금빛 빵 향기로 그렸습니다.</p></div>
 <dl><div><dt>고민</dt><dd>매일 정성껏 굽지만, 사람들은 아직 그 가치를 모릅니다.</dd></div><div><dt>보는 사람</dt><dd>베이커리와 카페를 자주 찾는 20~40대, 가족, 동네 이웃</dd></div><div><dt>전하는 말</dt><dd>진심은 결국 전해진다.</dd></div><div><dt>흐름</dt><dd>정성 → 아쉬움 → 밤의 작전 → 향기 → 발견 → 윙크</dd></div></dl></div></section>
 
-<section class="story" id="story" aria-label="아홉 장면으로 보는 이야기"><ol id="sc"></ol></section>
+<section class="story" id="story" aria-label="아홉 장면으로 보는 이야기"><div class="st"><canvas id="air2" aria-hidden="true"></canvas><ol id="sc"></ol></div></section>
 
 <section class="band cast"><div class="in"><h2>사람들이 볼 때는 인형, 돌아서면 홍보팀</h2><p class="lead">사람들은 데니가 움직인다는 사실을 모릅니다.<br>이 규칙 하나로 낮의 매장과 밤의 판타지가 나뉩니다.</p>
 <div class="ch"><img src="assets/img/aden-ai-web/lineup2.webp" width="2190" height="1536" alt="같은 바닥선에 나란히 선 사장님, 데니, 크루아상, 와플" loading="lazy">
@@ -115,8 +114,7 @@ const S=[['오늘도 정성껏 굽습니다','반죽을 밀고, 굽고, 하나�
 ['향기가 마을을 지나갑니다','크루아상이 크게 숨을 들이마시자 금빛 리본이 퍼집니다. 공원에 있던 사람들이 하나둘 고개를 듭니다.','#f7d272','#122a4c','70%','28%'],
 ['이번에는 아덴\u00a0앞에 줄이 섭니다','아이도, 어르신도, 직장인도 차례를 기다립니다. 줄 맨 끝에는 강아지도 앉아 있습니다.','#1f5f9e','#fff','85%','62%'],
 ['데니는 제자리로 돌아왔습니다','아무 일도 없었다는 듯 진열장 위에 앉아 있습니다. 사장님과 눈이 마주치자 살짝 윙크합니다.','#153a6b','#fff','10%','46%']];
-const wave='M-10 50C120 0 220 0 330 45S560 95 680 45 900 0 1010 42 1150 80 1210 40';
-$('#sc').innerHTML=S.map((s,i)=>`<li style="--b:${s[2]};--c:${s[3]};--y:${s[4]};--o:${s[5]}"><div class="in"><img src="assets/img/aden-ai-web/s${i+1}.webp" alt=""><div class="cp"><p class="fat">${s[0]}</p><p>${br(s[1])}</p></div></div></li>`).join('')+`<svg class="pg" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path class="r0" d="${wave}"/></svg><svg class="pg on" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">${['r1','r2','r3'].map(c=>`<path class="${c}" d="${wave}"/>`).join('')}</svg>`;
+$('#sc').innerHTML=S.map((s,i)=>`<li style="--b:${s[2]};--c:${s[3]};--y:${s[4]};--o:${s[5]}"><div class="in"><img src="assets/img/aden-ai-web/s${i+1}.webp" alt=""><div class="cp"><p class="fat">${s[0]}</p><p>${br(s[1])}</p></div></div></li>`).join('');
 // 영상 장면: [묶음 이름, [시작 초, 장면 이름]...]
 const G=[['정성과 아쉬움',[0,'반죽과 오븐'],[1.94,'빵 진열'],[5.72,'스윗토리'],[8.28,'시무룩한 사장님']],['밤의 작전',[12.72,'불 꺼진 매장'],[15.6,'깨어난 데니'],[17.36,'깨어난 빵 친구들'],[19.96,'냅킨 작전도']],['사라진 데니, 거리로',[27,'데니의 빈자리'],[30.17,'출동'],[35.28,'빵 향기'],[39.88,'강아지'],[43.89,'공원'],[46.69,'마을 사람들']],['전해진 진심',[50.33,'긴 줄'],[55.53,'첫 입'],[59.1,'바빠진 매장'],[64.07,'윙크'],[68.68,'로고']]];
 const C=G.flatMap(g=>g.slice(1).map(x=>x[0])).concat(71.74);let n=0;
@@ -138,25 +136,36 @@ B.forEach((b,i)=>b.onclick=()=>play(C[i]+.05));
 const mark=()=>B.forEach((b,i)=>{const p=(v.currentTime-C[i])/(C[i+1]-C[i]);b.classList.toggle('on',p>=0&&p<1);b.lastChild.style.width=Math.max(0,Math.min(1,p))*100+'%'});
 v.addEventListener('timeupdate',mark);v.addEventListener('seeked',mark);
 $('#go').onclick=()=>{$('#film').scrollIntoView();play(0)};
-// 표지 향기: 크루아상에서 시작해 화면 밖으로 계속 흘러 나가는 금빛 리본
-const air=$('#air'),cx=air.getContext('2d'),hero=$('.hero'),pic=$('.hero .in>img');
-// [출발 시차, 휘는 지점 x·y, 끝점 x·y, 굵기, 출발점 x·y] 끝점은 표지 크기, 출발점은 사진 크기에 대한 비율 (얼굴을 가리지 않게 양옆에서 출발)
+// 금빛 향기: 사진에서 시작해 화면 밖으로 계속 흘러 나가는 리본과 입자. 표지와 스크롤 장면이 함께 쓴다
+// [출발 시차, 휘는 지점 x·y, 끝점 x·y, 굵기, 출발점 x·y] 끝점은 화면 크기, 출발점은 사진 크기에 대한 비율
 const F=[[0,-.30,-.34,-.08,.14,1.05,-.24,-.12],[.2,.16,-.36,1.08,.05,1.05,.24,-.14],[.42,-.34,.30,-.08,.90,1.25,-.12,.1],[.6,.20,.30,1.08,.80,1.2,.12,.1],[.8,-.12,.40,.30,1.10,.9,-.04,.14],[.33,.26,-.16,1.08,.36,.9,.3,-.2]];
-const D=Array.from({length:90},(_,i)=>({f:i%F.length,s:i*.618%1,o:(i*.377%1-.5)*2,r:1+i*.271%1*2.4,v:.7+i*.53%1*.6}));let W=0,H=0,ox=0,oy=0,pw=0,ph=0,k=1;
-const fit=()=>{const a=hero.getBoundingClientRect(),b=pic.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);W=a.width;H=a.height;air.width=W*d;air.height=H*d;cx.setTransform(d,0,0,d,0,0);ox=b.left-a.left+b.width*.5;oy=b.top-a.top+b.height*.62;pw=b.width;ph=b.height;k=Math.max(.55,Math.min(1,W/1300))};
+// 스크롤 장면은 사진 네 모서리에서 나와 글을 비켜 위아래로 퍼진다
+const F2=[[0,-.16,-.30,-.08,.10,1.1,-.34,-.34],[.18,.30,-.42,1.08,.10,1.15,.30,-.40],[.40,-.18,.34,-.08,.92,1.2,-.30,.34],[.58,.34,.40,1.08,.84,1.25,.30,.38],[.78,.02,.42,.42,1.10,.9,0,.42],[.30,.06,-.44,.62,-.10,.9,.1,-.42]];
+// 휴대폰에서는 글이 사진 아래에 있어서, 아래로 가는 리본이 화면 양옆을 타고 글 밑으로 돌아가게 한다
+const F3=[F2[0],[.18,.30,-.42,1.08,.10,1.15,.30,-.40],[.40,-.34,.40,1.10,.92,1.15,-.53,.46],[.62,.34,.44,-.10,.97,1.1,.53,.46],[.78,.10,-.30,.62,-.10,.9,0,-.42],[.30,-.10,-.30,.30,-.10,.8,-.1,-.42]];
+const D=Array.from({length:90},(_,i)=>({f:i%F.length,s:i*.618%1,o:(i*.377%1-.5)*2,r:1+i*.271%1*2.4,v:.7+i*.53%1*.6}));
+const LAY=[[62,'255,196,70',.06],[44,'255,196,70',.09],[28,'255,199,76',.15],[16,'255,199,76',.24],[10,'255,203,80',.8],[3.6,'255,250,226',.95]];
+// 밝은 배경에서는 바깥 빛을 짙은 호박색으로 깔아 리본이 묻히지 않게 한다
+const DAY=[[58,'224,136,20',.04],[40,'224,136,20',.07],[26,'214,122,10',.11],[15,'206,112,8',.18],[10,'240,160,28',.85],[3.6,'255,250,226',.95]];
+const aroma=(air,host,pic,flows,py0,day=()=>false)=>{const cx=air.getContext('2d'),low=document.createElement('canvas'),gx=low.getContext('2d');let W=0,H=0,ox=0,oy=0,pw=0,ph=0,k=1,raf=0,t0=0;
+const fit=()=>{const a=host.getBoundingClientRect(),b=pic().getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);W=a.width;H=a.height;if(air.width!==Math.floor(W*d)||air.height!==Math.floor(H*d)){air.width=W*d;air.height=H*d;low.width=Math.ceil(W/6);low.height=Math.ceil(H/6)}gx.setTransform(low.width/W,0,0,low.height/H,0,0);cx.setTransform(d,0,0,d,0,0);ox=b.left-a.left+b.width*.5;oy=b.top-a.top+b.height*py0;pw=b.width;ph=b.height;k=Math.max(.55,Math.min(1,W/1300))};
 const at=(f,s,t)=>{const [,bx,by,ex,ey,,sx,sy]=f,X=ox+sx*pw,Y=oy+sy*ph,c1=X+bx*W*.6,c2=Y+by*H,x1=ex*W,y1=ey*H,m=1-s,w=Math.sin(s*9-t*1.7+f[0]*20)*H*.045*s+Math.sin(s*4+t*.8+f[0]*9)*H*.03*s;return [m*m*X+2*m*s*c1+s*s*x1,m*m*Y+2*m*s*c2+s*s*y1+w]};
-const LAY=[[46,'255,196,70',.10],[24,'255,199,76',.22],[10,'255,203,80',.8],[3.6,'255,250,226',.95]];
-const paint=t=>{cx.clearRect(0,0,W,H);cx.lineCap='round';
+const paint=t=>{const F=flows(),L=day()?DAY:LAY,dot=day()?['222,132,16','255,214,110']:['255,201,82','255,246,208'];cx.clearRect(0,0,W,H);gx.clearRect(0,0,W,H);const Q=[];
  for(const f of F)for(const z of [0,1]){const q=(t/7+f[0])%1,head=q*2.1-z*.08,tail=head-1.05;const P=[];for(let i=0;i<=46;i++){const s=i/46;const [x,y]=at(f,s,t+z*.5);P.push([x,y+z*Math.sin(s*11-t*1.3)*26*k*s*2,Math.max(0,Math.min(1,(s-tail)/.35,(head-s)/.22))*Math.min(1,s*7)])}
-  for(const [w,c,a] of LAY)for(let i=1;i<P.length;i++){const e=(P[i][2]+P[i-1][2])/2;if(e<.02)continue;cx.strokeStyle=`rgba(${c},${a*e})`;cx.lineWidth=w*k*f[5]*(z?.42:1)*(.35+.65*e);cx.lineCap=w>10?'butt':'round';cx.beginPath();cx.moveTo(P[i-1][0],P[i-1][1]);cx.lineTo(P[i][0],P[i][1]);cx.stroke()}}
- for(const d of D){const s=(d.s+t/9*d.v)%1,[x,y]=at(F[d.f],s,t),a=Math.sin(s*Math.PI)*(.55+.45*Math.sin(t*3+d.s*40)),px=x+Math.sin(t+d.s*30)*10,py=y+d.o*46*k*(.3+s);cx.fillStyle=`rgba(255,201,82,${a*.28})`;cx.beginPath();cx.arc(px,py,d.r*3.2*k,0,7);cx.fill();cx.fillStyle=`rgba(255,246,208,${a})`;cx.beginPath();cx.arc(px,py,d.r*k,0,7);cx.fill()}};
-let raf=0,t0=0;const flow=n=>{t0||(t0=n);paint((n-t0)/1000+2.4);raf=requestAnimationFrame(flow)};
-const size=new ResizeObserver(()=>{fit();if(!raf)paint(3.4)});size.observe(hero);size.observe(pic);
-if(!calm){const vis=new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);raf=e.isIntersecting?requestAnimationFrame(flow):0});vis.observe(hero)}
+  Q.push([f[5]*(z?.42:1),P])}
+ // 넓은 빛은 작은 캔버스에 그린 뒤 늘려서 부드럽게 번지게 하고, 가는 심은 그 위에 또렷하게 그린다
+ const draw=(c2,L)=>{for(const [m,P] of Q)for(const [w,c,a] of L){c2.lineCap='butt';for(let i=1;i<P.length;i++){const e=(P[i][2]+P[i-1][2])/2;if(e<.02)continue;c2.strokeStyle=`rgba(${c},${a*e})`;c2.lineWidth=w*k*m*(.35+.65*e);c2.beginPath();const [x0,y0]=P[i-1],[x1,y1]=P[i],n=.5/(Math.hypot(x1-x0,y1-y0)||1);c2.moveTo(x0-(x1-x0)*n,y0-(y1-y0)*n);c2.lineTo(x1,y1);c2.stroke()}}};
+ draw(gx,L.filter(l=>l[0]>12));cx.imageSmoothingQuality='high';cx.drawImage(low,0,0,W,H);draw(cx,L.filter(l=>l[0]<=12));
+ for(const d of D){const s=(d.s+t/9*d.v)%1,[x,y]=at(F[d.f],s,t),a=Math.sin(s*Math.PI)*(.55+.45*Math.sin(t*3+d.s*40)),px=x+Math.sin(t+d.s*30)*10,py=y+d.o*46*k*(.3+s);cx.fillStyle=`rgba(${dot[0]},${a*.28})`;cx.beginPath();cx.arc(px,py,d.r*3.2*k,0,7);cx.fill();cx.fillStyle=`rgba(${dot[1]},${a})`;cx.beginPath();cx.arc(px,py,d.r*k,0,7);cx.fill()}};
+const flow=n=>{t0||(t0=n);paint((n-t0)/1000+2.4);raf=requestAnimationFrame(flow)};
+const size=new ResizeObserver(()=>{fit();if(!raf)paint(3.4)});size.observe(host);size.observe(pic());
+if(!calm){const vis=new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);raf=e.isIntersecting?requestAnimationFrame(flow):0});vis.observe(host)}
+return fit};
+aroma($('#air'),$('.hero'),()=>$('.hero .in>img'),()=>F,.62);
 const clips=$$('.pr video,.ng video');
-if(!calm){document.documentElement.classList.add('mv');const L=$$('#sc li'),ol=$('#sc'),st=$('#story');let now=-1,q=0;
- const up=()=>{q=0;const r=st.getBoundingClientRect(),f=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),k=Math.min(S.length-1,Math.floor(f*S.length));ol.style.setProperty('--p',1-f);if(k===now)return;now=k;L.forEach((l,i)=>l.classList.toggle('on',i===k));ol.style.setProperty('--sb',S[k][2]);ol.style.setProperty('--sc',S[k][3])};
- addEventListener('scroll',()=>{q||(q=requestAnimationFrame(up))},{passive:true});addEventListener('resize',up);up();
+if(!calm){document.documentElement.classList.add('mv');const L=$$('#sc li'),ol=$('.st'),st=$('#story');let now=-1,q=0,refit;
+ const up=()=>{q=0;const r=st.getBoundingClientRect(),f=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),k=Math.min(S.length-1,Math.floor(f*S.length));if(k===now)return;now=k;L.forEach((l,i)=>l.classList.toggle('on',i===k));ol.style.setProperty('--sb',S[k][2]);ol.style.setProperty('--sc',S[k][3]);refit&&refit()};
+ addEventListener('scroll',()=>{q||(q=requestAnimationFrame(up))},{passive:true});addEventListener('resize',up);up();refit=aroma($('#air2'),ol,()=>L[now].querySelector('img'),()=>innerWidth>820?F2:F3,.5,()=>S[now][3]==='#122a4c');
  const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.35});clips.forEach(x=>seen.observe(x))}
 else clips.forEach(x=>x.controls=true);
 }</script><script src="assets/js/back-button.js"></script></body></html>
