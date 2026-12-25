@@ -73,7 +73,7 @@ h1{margin-top:clamp(44px,6vw,72px);font-size:clamp(34px,4.6vw,60px);line-height:
 .pal{height:auto;display:grid;grid-template-columns:1fr 1fr 1fr;}.pal div:last-child{grid-column:1/-1}.torn{display:none}.pal div,.pal div:first-child{height:104px;margin:0;padding:12px 16px;clip-path:none}}
 @media(max-width:560px){.mg,.how{grid-template-columns:minmax(0,1fr)}.lg{grid-template-columns:1fr 1fr;row-gap:24px}#st button{grid-template-columns:minmax(0,1fr);gap:2px}.lk{grid-template-columns:minmax(0,1fr)}.lk>img{aspect-ratio:4/5}.pr{gap:14px 8px}.pr figcaption{font-size:14px}.pal{grid-template-columns:1fr 1fr}}
 /* 데스크톱: 다른 포트폴리오 페이지와 같은 75% 배율, 내용은 가운데 1180px */
-@media(min-width:1000px){:root{zoom:.75;--z:.75}}
+@media(min-width:1000px){:root{zoom:.75;--z:.75}.mybk{zoom:calc(4/3)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}
 }
 </style></head><body>
@@ -189,4 +189,6 @@ if(!calm){document.documentElement.classList.add('mv');const I=$$('#sc li:not(#t
  const near=new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){read();su=u;raf=requestAnimationFrame(draw)}});near.observe(st);
  const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});clips.forEach(x=>seen.observe(x))}
 else clips.forEach(x=>x.controls=true);
-}</script></body></html>
+}</script><script src="assets/js/back-button.js"></script>
+<script src="assets/js/compare-button.js"></script>
+</body></html>
