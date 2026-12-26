@@ -3,6 +3,7 @@
   var pairs=[ /* [처음 페이지, 새 페이지] */
     ['portfolio-details-d1.html','portfolio-details-d1-web.html'], /* 매직샵 */
     ['portfolio-details-d3.html','portfolio-details-d3-web.html'], /* 연동이 */
+    ['portfolio-details-d4.html','portfolio-details-d4-web.html'], /* 한입 */
     ['portfolio-details-s2.html','portfolio-details-m6-web.html']  /* CK 상세페이지 */
   ];
   var here=location.pathname.split('/').pop().replace(/(\.html)?$/,'.html'),to,isNew;

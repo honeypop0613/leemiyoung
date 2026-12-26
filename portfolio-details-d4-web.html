@@ -155,6 +155,8 @@ nav{padding-left:88px}.mybk.mybk{top:15px!important;left:28px;width:42px;height:
  .mv .s2{inset:auto;left:50%;top:50%;width:1180px;height:min(80%,860px);translate:-50% -46%}.mv .s2 h2{left:56px}
  .mz{padding-bottom:140px}.mz h2{padding-inline:var(--in)}.mg{max-width:1180px;margin:0 auto}
  .fst{height:calc(100svh/.75);min-height:800px}.mv .pin2{height:calc(340vh/.75)}.fx{right:var(--in)}}
+/* 휴대폰: 오른쪽 위 비교 버튼 아래로 다과 이름을 내림 */
+@media(max-width:700px){.nm{top:138px}}
 </style></head><body>
 <nav id="nav"><a class="lg" href="#top" aria-label="한입, 처음으로" data-g="lh H"></a><div class="nl" id="nl"><a href="#story">이야기</a><a href="#logo">로고</a><a href="#dagwa">다과</a><a href="#design">디자인</a><a href="#film">영상</a><a class="mo" href="#contact">연락처</a></div><span class="ga"><span id="gauge"></span><span id="where">첫 화면</span></span><button id="mb" aria-expanded="false" aria-controls="nl" aria-label="메뉴 열기"><i></i><i></i></button></nav>
 <header class="sob" id="top" data-n="첫 화면"><div id="soban" role="region" aria-label="팔각 소반 위의 여덟 가지 다과"><picture><source media="(max-width:759px)" srcset="assets/img/hanip-web/soban_mo.webp"><img id="poster" src="assets/img/hanip-web/soban_pc.webp" alt="" fetchpriority="high"></picture><canvas id="scene" aria-hidden="true"></canvas><img id="still" alt=""></div>
@@ -228,4 +230,5 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},
 }
 </script>
 <script src="assets/js/back-button.js"></script>
+<script src="assets/js/compare-button.js"></script>
 </body></html>
